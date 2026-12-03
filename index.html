@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>CarePick</title>
+    <meta name="description" content="증상을 입력하면 진료과와 가까운 병원을 찾아 주는 건강 관리 앱의 시연 화면입니다.">
+    <meta name="theme-color" content="#f2f4f6">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f62fe'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        if (new URLSearchParams(location.search).has('hosting')) {
+            document.documentElement.classList.add('hosting-mode');
+            document.addEventListener('DOMContentLoaded', () => {
+                document.querySelectorAll('.screen-content').forEach((content) => {
+                    // 케어픽105: 하단 메뉴 위 여백은 style.css(케어픽104, 24px 통일)를 따른다. 병원 목록은 목록 자체가 스크롤되므로 0.
+                    content.style.setProperty('padding-bottom', content.closest('#screen-hospital-pick') ? '0px' : '24px', 'important');
+                });
+            });
+        }
+    </script>
+</head>
+<body class="theme-light mode-hifi">
+    <main class="app-root" aria-label="CarePick 앱">
+                <div class="phone-frame">
+                    <!-- 스피커 & 노치 -->
+                    <div class="phone-notch">
+                        <div class="phone-speaker"></div>
+                        <div class="phone-camera"></div>
+                    </div>
+                    <!-- 상태 표시줄 -->
+                    <div class="phone-status-bar">
+                        <span class="status-time">19:48</span>
+                        <div class="status-icons">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="1" y="9" width="2" height="4" rx=".5"/><rect x="4.5" y="7" width="2" height="6" rx=".5"/><rect x="8" y="4" width="2" height="9" rx=".5"/><rect x="11.5" y="1" width="2" height="12" rx=".5"/></svg>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h.01"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 13a10 10 0 0 1 14 0"/><path d="M1.5 9.5a15 15 0 0 1 21 0"/></svg>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="16" height="10" rx="2" ry="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
+                        </div>
+                    </div>
+
+                    <!-- 모바일 앱 콘텐츠 컨테이너 (스크롤 가능) -->
+                    <div class="phone-screen" id="phone-screen-container">
+                        
+                        <!-- 01 홈 (Home) 화면 -->
+                        <div class="app-screen active" id="screen-home">
+                            <div class="app-header">
+                                <div class="app-logo">Care<span>Pick</span></div>
+                                <div class="app-header-icons">
+                                    <button class="items-center justify-center h-24px p-0 pos-relative icon-btn" title="알림" aria-label="알림" id="btn-home-notification" onclick="app.showHomeNotification()" style="display: flex; width: 24px">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                                        <span class="top-0 right-0 notification-badge"></span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="screen-content home-content">
+                                <section class="home-health-section" aria-labelledby="home-health-title">
+                                    <div class="card-header-small" id="home-health-title">오늘의 건강</div>
+                                    <div class="card status-card" id="home-health-card">
+                                        <div class="status-user">
+                                            <button type="button" class="avatar-placeholder" id="user-avatar-placeholder" onclick="app.openProfileModal()" aria-label="가족 프로필 선택">
+                                                <img src="assets/avatars/profile-self.webp" alt="">
+                                            </button>
+                                            <div class="user-info">
+                                                <div class="home-family-name"><h3 id="user-name-title">이지은 님</h3><span id="home-family-relation">본인</span></div>
+                                                <p id="user-demographics">여성, 만 21세</p>
+                                            </div>
+                                            <button type="button" class="family-change-btn" id="btn-change-family" onclick="app.openProfileModal()">가족 변경</button>
+                                        </div>
+
+                                        <div class="health-feedback-row" id="health-feedback-box">
+                                            <div>
+                                                <div id="feedback-title">오늘의 건강 조언</div>
+                                                <p id="user-health-tip">목표까지 400mL, 513걸음 남았어요.</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="health-metrics-row">
+                                            <div class="metric-item">
+                                                <div class="metric-copy">
+                                                    <span class="m-label" id="home-metric-label-left">걸음 수</span>
+                                                    <span class="m-value" id="user-steps-val">9,487<span class="metric-target"> / 10,000</span></span>
+                                                    <div class="metric-progress" aria-hidden="true"><span id="user-metric-bar-left" style="width: 95%"></span></div>
+                                                </div>
+                                            <button type="button" class="metric-icon metric-icon-steps" id="home-metric-icon-left" aria-label="걸음 수 200걸음 추가">
+                                                    <svg width="16" height="16" viewBox="-1 -1 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                                        <path d="M16 1c2.7-.1 5.2 1.5 6.1 4 1 3-.2 6.2-1.2 9-.1.4-.5.6-.9.6h-5.3c-.4 0-.7-.2-.8-.6-1.1-3.3-1.6-6.1-1.1-9C13.1 2.7 14.1 1.2 16 1z"/>
+                                                        <path d="M6.8 3.6c-2.1.3-3.9 1.8-4.6 3.8-.9 2.6 0 5.5.7 8.2.1.4.4.6.8.6h5c.4 0 .7-.2.8-.6.8-3 1.7-6 .9-9.4-.5-1.9-1.8-2.8-3.6-2.6z"/>
+                                                        <path d="M14.9 14.8h5.5c.5 0 .8.3.8.8v2.2c0 2-1.5 3.6-3.4 3.6s-3.6-1.5-3.6-3.6v-2.2c0-.5.3-.8.7-.8z"/>
+                                                        <path d="M3.6 17.3h5.6c.4 0 .7.3.7.7v2.1c0 2.1-1.5 3.9-3.5 3.9s-3.5-1.7-3.5-3.8V18c0-.4.3-.7.7-.7z"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                            <div class="metric-item">
+                                                <div class="metric-copy">
+                                                    <span class="m-label" id="home-metric-label-right">수분 섭취</span>
+                                                    <span class="m-value" id="user-bp-val">1.6L<span class="metric-target"> / 2.0L</span></span>
+                                                    <div class="metric-progress" aria-hidden="true"><span id="user-metric-bar-right" style="width: 80%"></span></div>
+                                                </div>
+                                            <button type="button" class="metric-icon metric-icon-water" id="home-metric-icon-right" aria-label="수분 섭취 0.2리터 추가">
+                                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                                        <path d="M12 3.5s5.2 5.8 5.2 10a5.2 5.2 0 0 1-10.4 0c0-4.2 5.2-10 5.2-10z"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                                <section class="home-hero" aria-labelledby="home-symptom-title">
+                                    <img class="hero-mascot" src="assets/mascot-hero.png" alt="">
+                                    <div class="hero-copy">
+                                        <h3>증상별 진료과 안내</h3>
+                                        <h2 id="home-symptom-title">오늘 어디가<br>불편하세요?</h2>
+                                        <p class="hero-sub">증상을 고르면 진료과를 찾아 드려요</p>
+                                    </div>
+                                    <div class="cta-banner">
+                                        <button type="button" id="btn-start-symptom" class="btn-cta">
+                                            <span class="symptom-start-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span>
+                                            <span class="btn-main" id="btn-start-symptom-main"><small>키워드 기반 시연</small><span>진료과 안내 시작</span></span>
+                                            <span class="btn-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                                        </button>
+                                    </div>
+                                </section>
+
+                                <!-- 실시간 처방약 배송/수령 현황 (홈 화면용) -->
+                                <div class="p-16px dir-column gap-12px r-12px mb-12px cur-pointer card delivery-card hidden" id="home-delivery-card" style="display: flex; background: var(--bg-card); border: 1px solid var(--border-color)" onclick="app.navigateTo('treatment-summary')">
+                                    <div class="d-flex justify-space-between items-center">
+                                        <span class="fs-fs-label fw-800 c-text-primary">처방약 배송/수령 예시</span>
+                                        <span class="mb-0 fs-fs-caption p-2px-8px badge badge-complete" id="home-delivery-badge">배송 진행 중</span>
+                                    </div>
+                                    
+                                    <!-- 미니멀한 타임라인 바 형태 -->
+                                    <div class="d-flex items-center gap-6px p-4px-0">
+                                        <div class="flex-1 h-6px bg-border-color r-3px pos-relative of-hidden">
+                                            <div class="h-100pct r-3px tr-width-0_5s-ease" id="home-delivery-progress-bar" style="width: 25%; background: var(--color-primary)"></div>
+                                        </div>
+                                        <span class="fs-fs-caption fw-800 flex-shrink-0" id="home-delivery-progress-percent" style="color: var(--color-primary)">25%</span>
+                                    </div>
+                                    <div class="fs-fs-caption lh-lh-body text-left" style="color: var(--text-secondary)" id="home-delivery-desc-text">
+                                        약국에서 처방전을 수신하여 확인 중입니다.
+                                    </div>
+                                </div>
+
+                                <!-- 최근 진료 기록 -->
+                                <div class="section-title">최근 진료 기록</div>
+                                <div class="card log-card">
+                                    <div class="log-meta">
+                                        <span class="log-date" id="home-log-date">2026.07.10 (금)</span>
+                                        <span class="badge badge-complete">진료 완료</span>
+                                    </div>
+                                    <div class="log-detail">
+                                        <h4 id="home-log-hospital">연세가정의학과의원</h4>
+                                        <p id="home-log-dept">가정의학과 • 감기 몸살 증상</p>
+                                    </div>
+                                    <div class="log-action">
+                                        <button class="text-btn" onclick="app.navigateTo('treatment-summary')">자세히 보기</button>
+                                    </div>
+                                </div>
+                                <div class="card log-card" id="home-log-card-secondary">
+                                    <div class="log-meta">
+                                        <span class="log-date" id="home-log-date-secondary">2026.08.11 (화)</span>
+                                        <span class="badge badge-complete">진료 완료</span>
+                                    </div>
+                                    <div class="log-detail">
+                                        <h4 id="home-log-hospital-secondary">하트서울내과의원</h4>
+                                        <p id="home-log-dept-secondary">이비인후과 • 알레르기성 비염</p>
+                                    </div>
+                                    <div class="log-action">
+                                        <button class="text-btn" onclick="app.navigateTo('treatment-summary')">자세히 보기</button>
+                                    </div>
+                                </div>
+                                <div class="demo-session-note" id="demo-session-note">
+                                    <p>예약·진료 기록은 이번 시연에서만 유지되며 새로고침하면 초기화돼요. 알림 설정은 이 브라우저에 저장돼요.</p>
+                                    <button type="button" class="text-btn" id="btn-restart-demo" onclick="location.reload()">시연 다시 시작</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 02 증상 분석 (Symptom Check) 화면 -->
+                        <div class="app-screen" id="screen-symptom-check">
+                            <div class="app-header">
+                                <button type="button" aria-label="뒤로 가기" class="back-btn" onclick="app.navigateTo('home')">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                                </button>
+                                <div class="app-title">증상별 진료과 안내</div>
+                                <div class="w-32px"></div>
+                            </div>
+
+                            <div class="d-flex dir-column gap-16px p-16px-8px screen-content spec-scroll">
+                                <!-- 증상 검색창 -->
+                                <div class="search-box-container">
+                                    <div class="p-12px-12px r-8px search-box">
+                                        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                        <input class="fs-fs-sub" type="text" id="input-symptom" placeholder="어디가 어떻게 불편한가요?">
+                                    </div>
+                                </div>
+
+                                <!-- 자주 사용하는 증상 태그 (사진 첨부 제외) -->
+                                <div class="d-flex justify-flex-start w-100pct">
+                                    <div class="m-0 fs-fs-sub fw-700 c-text-primary section-title-small">자주 찾는 증상</div>
+                                </div>
+                                
+                                <div class="d-flex dir-column items-flex-start gap-8px symptom-tags">
+                                    <div class="symptom-tag-row">
+                                        <button class="p-4px-12px fs-fs-sub r-20px tag-btn" data-symptom="기침 및 발열, 목 부음">기침·목 부음</button>
+                                        <button class="p-4px-12px fs-fs-sub r-20px tag-btn" data-symptom="가슴을 쥐어짜는 통증">가슴 통증</button>
+                                        <button class="p-4px-12px fs-fs-sub r-20px tag-btn" data-symptom="윗배 통증 및 구토">복통</button>
+                                    </div>
+                                    <div class="symptom-tag-row">
+                                        <button class="p-4px-12px fs-fs-sub r-20px tag-btn" data-symptom="지속적인 두통과 어지러움">두통·어지럼</button>
+                                        <button class="p-4px-12px fs-fs-sub r-20px tag-btn" data-symptom="눈 충혈 및 간지러움">눈 가려움</button>
+                                    </div>
+                                </div>
+
+                                <!-- AI 분석 영역 -->
+                                <div class="analysis-result-area" id="analysis-result-container">
+                                    <!-- 기본 안내 상태 -->
+                                    <div class="analysis-state" id="state-default">
+                                        <div class="info-visual">
+                                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                        </div>
+                                        <p>증상을 입력하거나<br>자주 찾는 증상을 눌러 보세요.</p>
+                                    </div>
+
+                                    <div class="analysis-state hidden" id="state-unsupported" role="status" aria-live="polite">
+                                        <h4>입력한 내용으로는 안내하기 어려워요</h4>
+                                        <p>어디가 어떻게 불편한지 다시 적거나<br>자주 찾는 증상을 골라 주세요.</p>
+                                        <button type="button" class="retry-symptom-btn" id="btn-retry-symptom">증상 다시 입력</button>
+                                    </div>
+
+                                    <!-- 로딩 상태 -->
+                                    <div class="analysis-state hidden" id="state-loading">
+                                        <div class="ai-pulse-loader">
+                                            <div class="circle-pulse"></div>
+                                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/></svg>
+                                        </div>
+                                        <h4>증상을 확인하고 있어요</h4>
+                                        <p>잠시만 기다려 주세요.</p>
+                                        <div class="progress-bar-wrapper">
+                                            <div class="progress-bar-fill" id="analysis-progress"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 분석 결과 완료 상태 -->
+                                    <div class="analysis-state hidden" id="state-result">
+                                        <div class="card result-details-card" id="result-details-card">
+                                            <div class="result-field">
+                                                <span class="result-label">추천 진료과</span>
+                                                <span id="result-recommend-dept">안과</span>
+                                            </div>
+                                            <div class="result-field">
+                                                <span class="result-label">추천 이유</span>
+                                                <p id="result-reason-text">눈 충혈과 가려움은 결막염에서 흔한 증상이에요. 가까운 안과에서 확인해 보세요.</p>
+                                            </div>
+                                            <div class="result-urgency-row">
+                                                <span class="result-label">진료 시급도</span>
+                                                <span id="result-urgency-badge"><span id="result-urgency-dot"></span><span id="result-urgency-text">보통</span></span>
+                                            </div>
+                                            <p class="result-disclaimer">입력한 증상을 바탕으로 진료 선택을 돕는 참고 정보이며 의사의 진단이 아니에요. 증상이 심하거나 오래가면 꼭 진료를 받으세요.</p>
+                                        </div>
+
+                                        <!-- 결과화면 중심의 병원 추천 버튼 (CTA) -->
+                                        <div class="emergency-actions hidden" id="emergency-cta-container">
+                                            <button type="button" id="btn-emergency-call">119 안내 보기</button>
+                                            <button type="button" id="btn-emergency-room">가까운 응급실 보기</button>
+                                            <p>시연용 안내이며, 실제 전화나 접수로 연결되지 않아요.</p>
+                                        </div>
+                                        <button id="btn-to-hospitals" class="btn-cta secondary-cta">
+                                            <span>추천 병원 보고 예약하기</span>
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 03 병원 추천 및 예약 (Hospital Pick) 화면 -->
+                        <div class="app-screen" id="screen-hospital-pick">
+                            <div class="app-header">
+                                <button type="button" aria-label="뒤로 가기" class="back-btn" onclick="app.navigateTo('symptom-check')">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                                </button>
+                                <div class="app-title">추천 병원 예약</div>
+                                <div class="w-32px"></div>
+                            </div>
+
+                            <div class="d-flex dir-column of-hidden h-calc-100pct---56px p-12px gap-12px screen-content spec-scroll">
+                                <!-- 진료과 및 필터 -->
+                                <div class="mb-2px hospital-filter-bar">
+                                    <div class="current-dept-tag">
+                                        <span id="selected-dept-label">순환기내과</span> 추천 결과
+                                    </div>
+                                    <div class="filter-options">
+                                        <select class="filter-select">
+                                            <option>가까운 거리순</option>
+                                            <option>평점 높은순</option>
+                                        </select>
+                                        <button class="filter-btn active" title="영업 중만 보기" aria-label="영업 중만 보기">진료중</button>
+                                    </div>
+                                </div>
+
+                                <!-- 병원 목록을 먼저 살필 수 있도록 지도를 낮게 배치 -->
+                                <div class="flex-shrink-0 mb-2px p-0 of-hidden pos-relative d-block card map-card" style="height: 160px !important">
+                                    <div class="w-100pct pos-relative d-block map-placeholder" style="height: 160px !important">
+                                        <div class="z-5" id="simulated-map" style="width: 100%; height: 160px !important; display: block"></div>
+                                        <div class="z-1000 pos-absolute bottom-8px left-8px bg-rgba-0-0-0-0_6 c-fff fs-fs-caption fw-700 p-2px-6px r-4px map-user-caption">시연용 지도예요</div>
+                                    </div>
+                                </div>
+
+                                <!-- 병원 추천 목록 (app.js의 renderHospitalCards()에 의해 동적 생성 및 스크롤) -->
+                                <div class="flex-1 ofy-auto dir-column gap-8px pr-4px hospital-cards-container" id="hospital-list" style="display: flex">
+                                    <!-- app.js의 renderHospitalCards()에 의해 채워집니다 -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 예약 상세 설정 모달 (의사, 날짜, 시간 선택) -->
+                        <div class="z-1050 modal-overlay hidden" id="booking-details-modal">
+                            <div class="max-height-85pct d-flex dir-column modal-content">
+                                <div class="modal-header">
+                                    <h3 class="fs-fs-body fw-700 c-text-primary">진료 예약 설정</h3>
+                                    <button class="fs-20px fw-bold cur-pointer close-modal" id="btn-close-booking-details" style="background: none; border: none; color: var(--text-secondary)">&times;</button>
+                                </div>
+                                <div class="flex-1 ofy-auto p-0 d-flex dir-column gap-12px modal-body spec-scroll">
+                                    <p class="demo-notice">시연 화면으로 실제 예약되지 않아요. 예약·기록은 새로고침하면 초기화돼요.</p>
+                                    <!-- 병원 정보 -->
+                                    <div id="booking-details-telecare-extra" class="hidden telecare-booking-extra">
+                                        <div class="telecare-live-card">
+                                            <span class="telecare-live-badge">실시간 진료 대기 현황</span>
+                                            <div class="telecare-live-stats">
+                                                <span><small>대기 순번</small><strong>3번째</strong></span>
+                                                <span><small>예상 대기 시간</small><strong>10분</strong></span>
+                                                <span><small>예상 진료비</small><strong>5,200원</strong></span>
+                                            </div>
+                                        </div>
+                                        <label class="telecare-field-label">진료 대상</label>
+                                        <select id="booking-target-select" class="telecare-target-select">
+                                            <option value="self">이지은 (본인)</option>
+                                            <option value="mother">윤세하 (엄마)</option>
+                                            <option value="father">이태준 (아빠)</option>
+                                        </select>
+                                        <input type="hidden" id="input-family-name">
+                                        <input type="hidden" id="select-family-relation" value="부모">
+                                        <input type="hidden" id="input-family-birth" value="19900101">
+                                        <label class="telecare-field-label">접수 증상 입력</label>
+                                        <textarea id="booking-details-telecare-symptom-input" class="telecare-symptom-input" aria-describedby="booking-symptom-error" rows="3" inputmode="text" enterkeyhint="done" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="예: 목이 아프고 열이 납니다."></textarea>
+                                        <p id="booking-symptom-error" class="form-error" role="alert" hidden></p>
+                                        <div class="telecare-virtual-keyboard" id="telecare-virtual-keyboard" aria-label="한글 입력 키패드">
+                                            <div class="virtual-keyboard-row"><button type="button">ㅂ</button><button type="button">ㅈ</button><button type="button">ㄷ</button><button type="button">ㄱ</button><button type="button">ㅅ</button><button type="button">ㅛ</button><button type="button">ㅕ</button><button type="button">ㅑ</button><button type="button">ㅐ</button><button type="button">ㅔ</button></div>
+                                            <div class="virtual-keyboard-row"><button type="button">ㅁ</button><button type="button">ㄴ</button><button type="button">ㅇ</button><button type="button">ㄹ</button><button type="button">ㅎ</button><button type="button">ㅗ</button><button type="button">ㅓ</button><button type="button">ㅏ</button><button type="button">ㅣ</button></div>
+                                            <div class="virtual-keyboard-row"><button type="button" data-key="shift">⇧</button><button type="button">ㅋ</button><button type="button">ㅌ</button><button type="button">ㅊ</button><button type="button">ㅍ</button><button type="button">ㅠ</button><button type="button">ㅜ</button><button type="button" data-key="backspace">⌫</button></div>
+                                            <div class="virtual-keyboard-row virtual-keyboard-bottom"><button type="button" data-key="numbers">123</button><button type="button" data-key="space">스페이스</button><button type="button" data-key="done">완료</button></div>
+                                        </div>
+                                    </div>
+                                    <div class="p-12px r-8px booking-hosp-info" id="booking-details-hosp-info" style="background: var(--bg-dashboard)">
+                                        <span class="badge badge-complete" id="booking-details-type-badge" style="font-size: var(--fs-caption); margin-bottom:4px; display: inline-block;">비대면 진료</span>
+                                        <h4 class="fs-fs-sub fw-700 m-0" id="booking-details-hosp-name" style="color: var(--text-primary)">하트서울내과의원</h4>
+                                    </div>
+                                    
+                                    <!-- 의사 선택 -->
+                                    <div>
+                                        <label class="fs-fs-label fw-700 c-text-primary d-block mb-6px">의사 선택</label>
+                                        <div class="dir-column gap-6px doctor-select-grid" id="booking-details-doc-grid" style="display: flex">
+                                            <!-- Dynamic -->
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 날짜 선택 -->
+                                    <div class="booking-date-section">
+                                        <div class="booking-date-heading"><span class="fs-fs-label fw-700 c-text-primary" id="booking-date-label">날짜 선택</span><span id="booking-date-month"></span></div>
+                                        <div class="date-select-row" id="booking-details-date-row" role="group" aria-labelledby="booking-date-label booking-date-month">
+                                            <!-- Dynamic -->
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 시간 선택 -->
+                                    <div>
+                                        <label class="fs-fs-label fw-700 c-text-primary d-block mb-6px">시간 선택</label>
+                                        <div class="grid-template-columns-repeat-3-1fr gap-6px time-select-grid" id="booking-details-time-grid" style="display: grid">
+                                            <!-- Dynamic -->
+                                        </div>
+                                        <p id="booking-time-note" class="booking-time-note" hidden>오늘은 예약할 수 있는 시간이 지났어요. 다른 날짜를 골라 주세요.</p>
+                                    </div>
+                                </div>
+                                <div class="pt-12px bdt-1px-solid-border-color bg-bg-card modal-footer">
+                                    <button class="p-12px fs-fs-sub fw-700 r-8px cur-pointer btn-cta text-btn-action" id="btn-submit-booking-details" style="width: 100%; border: none; background: var(--color-primary); color: #fff">예약 완료하기</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 04 진료 진행 (Telecare/In-person Progress) 화면 -->
+                        <div class="app-screen" id="screen-telecare">
+                            <div class="app-header">
+                                <button type="button" aria-label="뒤로 가기" class="back-btn" onclick="app.navigateTo('hospital-pick')">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                                </button>
+                                <div class="app-title" id="telecare-screen-title">진료 예약</div>
+                                <div class="w-32px"></div>
+                            </div>
+
+                            <div class="screen-content">
+                                <p class="demo-notice">예약·영상 진료는 시연이며, 실제 접수·통화되지 않아요.</p>
+                                <!-- 대면/비대면 토글 탭 -->
+                                <div class="telecare-tabs-container">
+                                    <button class="telecare-tab-btn active" id="tab-btn-inperson" onclick="app.switchTelecareTab('inperson')">대면 예약</button>
+                                    <button class="telecare-tab-btn" id="tab-btn-telecare" onclick="app.switchTelecareTab('telecare')">비대면 예약</button>
+                                </div>
+
+                                <!-- 대면 예약 탭 콘텐츠 -->
+                                <div class="dir-column gap-12px telecare-tab-content" id="tab-content-inperson" style="display: flex">
+                                    <!-- 1. 대면 예약 정보 (예약 상태일 때 노출) -->
+                                    <div class="inperson-booked-view hidden" id="inperson-booked-view">
+                                        <!-- 대면 진료 예약 완료 통합 카드 (2번안 반영) -->
+                                        <div class="p-16px bd-1px-solid-border-color bg-bg-card r-12px mb-16px d-flex dir-column gap-12px card unified-booked-card">
+                                            <div class="text-center pb-12px bdb-1px-solid-border-color ticket-header">
+                                                <span class="fs-fs-label p-4px-12px fw-700 badge badge-complete">대면 진료 예약 완료</span>
+                                            </div>
+                                            <div class="p-4px-0 d-flex dir-column gap-12px ticket-body">
+                                                <div class="d-flex justify-space-between fs-fs-sub items-center ticket-row">
+                                                    <span class="c-text-secondary fw-600 tk-label">환자명</span>
+                                                    <span class="fw-700 tk-value" id="ticket-patient-name" style="color: var(--text-primary)">김민수</span>
+                                                </div>
+                                                <div class="d-flex justify-space-between fs-fs-sub items-center ticket-row">
+                                                    <span class="c-text-secondary fw-600 tk-label">병원명</span>
+                                                    <span class="fw-700 tk-value" id="ticket-hospital-name" style="color: var(--text-primary)">하트서울내과의원</span>
+                                                </div>
+                                                <div class="d-flex justify-space-between fs-fs-sub items-center ticket-row">
+                                                    <span class="c-text-secondary fw-600 tk-label">의사명</span>
+                                                    <span class="fw-700 tk-value" id="ticket-doctor-name" style="color: var(--text-primary)">김민준 의사</span>
+                                                </div>
+                                                <div class="d-flex justify-space-between fs-fs-sub items-center ticket-row">
+                                                    <span class="c-text-secondary fw-600 tk-label">예약 날짜</span>
+                                                    <span class="fw-700 tk-value" id="ticket-date" style="color: var(--text-primary)">2026.07.11 (토요일)</span>
+                                                </div>
+                                                <div class="d-flex justify-space-between fs-fs-sub items-center ticket-row">
+                                                    <span class="c-text-secondary fw-600 tk-label">예약 시간</span>
+                                                    <span class="fw-700 tk-value" id="ticket-time" style="color: var(--text-primary)">15:30</span>
+                                                </div>
+                                            </div>
+                                            <!-- 내부 취소 / 변경 버튼 -->
+                                            <div class="d-flex gap-8px mt-4px">
+                                                <button class="flex-1 h-40px p-0 fs-fs-sub fw-700 r-6px bd-1px-solid-border-color bg-bg-card c-text-secondary cur-pointer" onclick="app.cancelBooking()">예약 취소</button>
+                                                <button class="flex-1 h-40px p-0 fs-fs-sub fw-700 r-6px bd-1px-solid-border-color bg-bg-card c-text-secondary cur-pointer" onclick="app.modifyBooking()">예약 변경</button>
+                                            </div>
+                                        </div>
+
+                                        <p class="fs-fs-label fw-700 c-text-primary lh-lh-body text-center mb-16px wait-desc">
+                                            예약 시간 10분 전까지 병원에 도착해<br>접수처에 알려 주세요.
+                                        </p>
+
+                                        <!-- 2번 시안: 길 찾기 버튼으로 변경 -->
+                                        <button id="btn-ticket-directions" class="p-16px mb-8px items-center justify-center gap-8px btn-cta pulse-button inperson-action-btn" style="width: 100%; display: flex">
+                                            <span>길 찾기</span>
+                                        </button>
+
+                                        <!-- [기획 개선] 자동 화면전환 제거에 따른 수동 진료 시작 버튼 추가 -->
+                                        <button id="btn-confirm-inperson-visit" onclick="app.confirmInpersonVisit()" class="w-100pct p-12px bg-color-primary c-fff bd-none mb-12px r-12px fs-fs-label fw-800 d-flex items-center justify-center gap-6px cur-pointer shadow-v91 btn-cta inperson-action-btn">
+                                            <span>예약일로 이동해 시연하기</span>
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"/></svg>
+                                        </button>
+
+                                        <!-- 길찾기 모달 오버레이 -->
+                                        <div class="map-directions-overlay hidden" id="directions-modal">
+                                            <div class="directions-dialog directions-content">
+                                                <div class="d-flex justify-space-between items-center bdb-1px-solid-border-color pb-12px mb-16px directions-header">
+                                                    <h4 class="fs-fs-callout fw-700 m-0">병원 방문 최단 도보 경로</h4>
+                                                    <button class="fs-20px fw-bold cur-pointer" id="btn-close-dir" aria-label="길찾기 닫기" style="background: none; border: none; color: var(--text-secondary)">&times;</button>
+                                                </div>
+                                                <div class="pos-relative directions-svg-map dir-map-placeholder">
+                                                    <div class="h-220px r-8px of-hidden pos-relative z-1" id="directions-map" style="width: 100%; background: var(--bg-dashboard); border: 1px solid var(--border-color)"></div>
+                                                    <div class="mt-16px fs-fs-label fw-700 text-left lh-lh-body directions-description" id="directions-text-desc" style="color: var(--text-secondary)">
+                                                        도보 최단 경로: 약 350m (약 5분 소요, 지름길 보행)
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 예약 취소 확인 모달 -->
+                                        <div class="z-1100 map-directions-overlay hidden" id="cancel-confirm-modal">
+                                            <div class="max-width-280px p-20px text-center d-flex dir-column gap-16px directions-dialog directions-content">
+                                                <h4 class="fs-fs-callout fw-700 m-0 c-text-primary">예약 취소</h4>
+                                                <p class="fs-fs-label c-text-secondary lh-lh-body m-0">예약을 취소할까요?</p>
+                                                <div class="d-flex gap-8px mt-4px">
+                                                    <button class="flex-1 p-12px fs-fs-label fw-700 r-6px cur-pointer" id="btn-cancel-close" style="border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-secondary)">닫기</button>
+                                                    <button class="flex-1 p-12px fs-fs-label fw-700 r-6px cur-pointer" id="btn-cancel-confirm" style="border: none; background: var(--color-danger-high); color: #fff">예약 취소</button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 전자 처방전 상세 모달 -->
+                                        <div class="z-1100 map-directions-overlay hidden" id="prescription-detail-modal">
+                                            <div class="max-width-320px p-20px d-flex dir-column gap-12px directions-dialog directions-content">
+                                                <div class="d-flex justify-space-between items-center bdb-1px-solid-border-color pb-12px mb-6px directions-header">
+                                                    <h4 class="fs-fs-callout fw-700 m-0 c-text-primary">전자 처방전 상세</h4>
+                                                    <button class="fs-20px fw-bold cur-pointer" id="btn-close-rx-detail" aria-label="처방전 닫기" style="background: none; border: none; color: var(--text-secondary)">&times;</button>
+                                                </div>
+                                                <div class="bdt-1px-solid-border-color pt-8px mt-4px d-flex dir-column gap-8px">
+                                                    <div class="d-flex justify-space-between fs-fs-label">
+                                                        <span class="c-text-secondary">담당 의사</span>
+                                                        <span class="fw-700" id="rx-summary-doc-name" style="color: var(--text-primary)">김민준 의사</span>
+                                                    </div>
+                                                    <div class="d-flex justify-space-between fs-fs-label">
+                                                        <span class="c-text-secondary">처방 의약품</span>
+                                                        <span class="fw-700" id="rx-summary-med-name" style="color: var(--text-primary)">편도염 치료제 외 2종</span>
+                                                    </div>
+                                                </div>
+                                                <div class="mt-12px p-12px bg-fff r-6px bd-1px-solid-border-color medicine-barcode">
+                                                    <svg class="c-000 d-block" width="100%" height="40" viewBox="0 0 100 20" preserveAspectRatio="none">
+                                                        <rect x="5" y="0" width="2" height="20" fill="currentColor"/>
+                                                        <rect x="9" y="0" width="4" height="20" fill="currentColor"/>
+                                                        <rect x="15" y="0" width="1" height="20" fill="currentColor"/>
+                                                        <rect x="18" y="0" width="3" height="20" fill="currentColor"/>
+                                                        <rect x="23" y="0" width="2" height="20" fill="currentColor"/>
+                                                        <rect x="28" y="0" width="1" height="20" fill="currentColor"/>
+                                                        <rect x="31" y="0" width="4" height="20" fill="currentColor"/>
+                                                        <rect x="37" y="0" width="2" height="20" fill="currentColor"/>
+                                                        <rect x="42" y="0" width="3" height="20" fill="currentColor"/>
+                                                        <rect x="47" y="0" width="1" height="20" fill="currentColor"/>
+                                                        <rect x="50" y="0" width="4" height="20" fill="currentColor"/>
+                                                        <rect x="56" y="0" width="2" height="20" fill="currentColor"/>
+                                                        <rect x="61" y="0" width="1" height="20" fill="currentColor"/>
+                                                        <rect x="64" y="0" width="3" height="20" fill="currentColor"/>
+                                                        <rect x="70" y="0" width="2" height="20" fill="currentColor"/>
+                                                        <rect x="74" y="0" width="4" height="20" fill="currentColor"/>
+                                                        <rect x="80" y="0" width="1" height="20" fill="currentColor"/>
+                                                        <rect x="83" y="0" width="3" height="20" fill="currentColor"/>
+                                                        <rect x="88" y="0" width="2" height="20" fill="currentColor"/>
+                                                        <rect x="92" y="0" width="3" height="20" fill="currentColor"/>
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 2. 대면 진료 진행 중 상태 -->
+                                    <div class="inperson-active-view hidden" id="inperson-active-view">
+                                        <div class="text-center p-32px-16px d-flex dir-column items-center gap-16px mb-12px card inperson-active-card">
+                                            <div class="inperson-active-visual">
+                                                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.5" class="pulse-icon">
+                                                    <circle cx="12" cy="12" r="10"/>
+                                                    <path d="M12 7v10M7 12h10"/>
+                                                </svg>
+                                            </div>
+                                            <h3 class="fs-fs-callout fw-700">대면 진료 중이에요</h3>
+                                            <p id="inperson-demo-clock" class="demo-notice" aria-live="polite"></p>
+                                            <p class="fs-fs-label c-text-secondary lh-lh-body">진료가 끝나면 아래 버튼을 눌러 주세요.</p>
+                                        </div>
+                                        
+                                        <button id="btn-complete-inperson" class="p-16px btn-cta pulse-button" style="width: 100%">
+                                            <span>진료 완료</span>
+                                            <svg class="ml-4px" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                                        </button>
+                                    </div>
+
+                                    <!-- 3. 대면 예약 없음 -->
+                                    <div class="dir-column items-center justify-center text-center p-40px-20px inperson-empty-view" id="inperson-empty-view" style="display: flex">
+                                        <div class="empty-emoji empty-3d" aria-hidden="true"><img class="carepick-3d" src="assets/icons/carepick-cal.png" width="88" height="88" alt="" aria-hidden="true"></div>
+                                        <p class="fs-fs-sub c-text-secondary lh-lh-body m-0-0-16px-0 fw-500">
+                                            예약된 대면 진료가 없어요
+                                        </p>
+                                        <button class="w-auto p-12px-20px fs-fs-label r-20px fw-700 bg-color-primary c-ffffff bd-none cur-pointer btn-cta text-btn-action" onclick="app.navigateTo('hospital-pick')">
+                                            병원 찾기
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 비대면 진료 탭 콘텐츠 -->
+                                <div class="dir-column gap-12px telecare-tab-content hidden" id="tab-content-telecare" style="display: flex">
+                                    <!-- 1. 비대면 진료 예약 및 대기 (예약 상태일 때 노출) -->
+                                    <div class="telecare-booked-view hidden" id="telecare-booked-view">
+                                        <!-- 의사 정보 카드 (Photo 2 형태: 회색 카드) -->
+                                        <div class="bg-1c2d42 bd-none r-12px p-16px mb-12px c-ffffff card doctor-card">
+                                            <div class="d-flex items-center gap-12px doc-header">
+                                                <!-- 사각형 이미지 플레이스홀더 -->
+                                                <div class="h-48px r-8px items-center justify-center of-hidden doc-avatar" id="active-doc-avatar" style="width: 48px; background: rgba(255,255,255,0.2); display: flex"><img class="doc-avatar-img" src="assets/avatars/avatar_doctor.png" alt=""></div>
+                                                <div class="d-flex dir-column text-left doc-info">
+                                                    <span class="fs-fs-label fw-700 mb-2px" id="active-doc-hospital" style="color: rgba(255,255,255,0.85)">하트서울내과의원</span>
+                                                    <span class="fs-fs-body fw-800 mb-2px" id="active-doc-name" style="color: #ffffff">김민준 의사 (순환기 전문의 (대표원장))</span>
+                                                    <span class="fs-fs-caption doc-status-text" id="active-doc-status" style="color: rgba(255,255,255,0.7)">진료 대기 중</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 비대면 진료 대기 흐름 -->
+                                        <div class="dir-column gap-12px telecare-subflow" id="flow-telecare-wait" style="display: flex">
+                                            
+                                            <!-- 실시간 진료 대기 현황 (Photo 2 형태: 옅은 회색 카드 패널) -->
+                                            <div class="bg-bg-card bd-none r-12px p-16px d-flex dir-column card wait-status-panel">
+                                                <div class="fs-fs-label fw-800 c-text-primary mb-12px text-left">실시간 진료 대기 현황</div>
+                                                
+                                                <!-- 중앙 흰색 알약 컨테이너 -->
+                                                <div class="bg-bg-app bd-0 r-10px p-12px d-flex items-center justify-space-between">
+                                                    <div class="d-flex dir-column items-center flex-1">
+                                                        <span class="fs-fs-caption c-text-secondary mb-4px">대기 순번</span>
+                                                        <span class="fs-fs-sub fw-800" id="wait-order-text" style="color: #fa5252">3번째</span>
+                                                    </div>
+                                                    <div class="w-1px h-24px bg-e9ecef"></div>
+                                                    <div class="d-flex dir-column items-center flex-1">
+                                                        <span class="fs-fs-caption c-text-secondary mb-4px">예상 대기 시간</span>
+                                                        <span class="fs-fs-sub fw-800" id="wait-time-text" style="color: #1c7ed6">10분</span>
+                                                    </div>
+                                                    <div class="w-1px h-24px bg-e9ecef"></div>
+                                                    <div class="d-flex dir-column items-center flex-1">
+                                                        <span class="fs-fs-caption c-text-secondary mb-4px">예상 진료비</span>
+                                                        <span class="fs-fs-sub fw-800" id="wait-fee-text" style="color: var(--text-primary)">5,200원</span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="m-12px-0-8px-0 bd-none bdt-1px-solid-dee2e6"></div>
+
+                                                <!-- 하단 3개 상세 행 -->
+                                                <div class="d-flex dir-column gap-8px">
+                                                    <div class="d-flex justify-space-between items-center fs-fs-caption">
+                                                        <span class="c-text-secondary">진료 대상</span>
+                                                        <span class="fw-700" id="telecare-target-preview" style="color: var(--text-primary)">이지은 (본인)</span>
+                                                    </div>
+                                                    <div class="d-flex justify-space-between items-center fs-fs-caption">
+                                                        <span class="c-text-secondary">접수 증상</span>
+                                                        <span class="fw-700" id="telecare-symptom-preview" style="color: var(--text-primary)">감기 몸살 증상</span>
+                                                    </div>
+                                                    <div class="d-flex justify-space-between items-center fs-fs-caption">
+                                                        <span class="c-text-secondary">결제 수단</span>
+                                                        <span class="fw-700 c-text-primary">카카오페이 등록 카드</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- 자동 연결 수신 대기 상태 표시 -->
+                                            <div class="bg-bg-card bd-none r-12px p-24px-16px text-center d-flex dir-column items-center gap-12px w-100pct box-sizing-border-box">
+                                                <div class="h-40px r-50pct items-center justify-center tr-transform-0_1s-ease" id="wait-ringing-bell" style="width: 40px; background: rgba(15, 98, 254, 0.08); display: flex; color: var(--color-primary)">
+                                                    <svg class="transform-rotate-135deg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                                </div>
+                                                <div class="fs-fs-label fw-800" style="color: var(--color-primary)" id="telecare-auto-connect-status">의사 선생님 연결을 기다리고 있어요</div>
+                                                <p class="fs-fs-caption c-text-secondary lh-lh-body text-center m-0 wait-desc">
+                                                    차례가 되면 화상 진료가 자동으로 시작돼요.<br>
+                                                    연결이 끊기지 않게 화면을 켜 두세요.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 2. 비대면 화상 진료 진행 중 상태 -->
+                                    <div class="dir-column gap-12px h-100pct telecare-active-view hidden" id="telecare-active-view" style="display: flex">
+                                        <!-- 비대면 화상 화면 (높이 대폭 확대 및 디자인 보완) -->
+                                        <div class="pos-relative w-100pct h-340px r-16px of-hidden bg-v131 d-flex items-center justify-center bd-v132 shadow-v133 mock-webcam-feed">
+                                            
+                                            <!-- 의사 얼굴 (중앙에 아바타와 마이크 볼륨 시각효과) -->
+                                            <div class="d-flex dir-column items-center gap-12px z-2 doc-webcam-avatar">
+                                                <div class="w-100px h-100px r-50pct bg-rgba-255-255-255-0_08 bd-v138 d-flex items-center justify-center pos-relative">
+                                                    <img class="call-avatar" src="assets/avatars/avatar_doctor.png" alt="">
+                                                    <!-- 통화 연결 중 원형 애니메이션 -->
+                                                    <div class="pos-absolute w-100pct h-100pct r-50pct bd-v139 animation-ctaPulse-2s-infinite pulse-ring"></div>
+                                                </div>
+                                                <span class="fs-fs-body fw-800 text-shadow-v141" id="active-call-doc-name" style="color: #ffffff">김민준 의사</span>
+                                                <span class="fs-fs-caption fw-700 c-a8a29e bg-rgba-0-0-0-0_4 p-2px-8px r-10px">진료 중</span>
+                                            </div>
+
+                                            <!-- 내 카메라 프레임 (우측 상단 플로팅, 둥근 모서리와 그림자) -->
+                                            <div class="pos-absolute top-12px right-12px w-70px h-100px r-8px of-hidden bg-475569 bd-v148 shadow-v149 d-flex items-center justify-center z-3 user-camera-preview">
+                                                <img class="self-preview" src="assets/avatars/profile-self.webp" alt="">
+                                                <span class="pos-absolute bottom-4px left-4px fs-fs-caption fw-800 c-fff bg-rgba-0-0-0-0_5 p-1px-4px r-3px">나 (이지은)</span>
+                                            </div>
+
+                                            <!-- 상단 배너 (병원 정보) -->
+                                            <div class="pos-absolute top-12px left-12px z-3 d-flex items-center gap-6px bg-rgba-15-23-42-0_6 p-4px-8px r-20px backdrop-filter-blur-4px">
+                                                <span class="w-6px h-6px bg-22c55e r-50pct"></span>
+                                                <span class="fs-fs-caption fw-700" id="active-call-hosp-name" style="color: #fff">하트서울내과의원</span>
+                                            </div>
+
+                                            <!-- 실시간 타이머 및 LIVE 태그 -->
+                                            <div class="pos-absolute bottom-12px left-12px z-3 d-flex items-center gap-6px">
+                                                <div class="bg-ef4444 c-fff fs-fs-caption fw-800 p-2px-6px r-4px animation-v163 call-indicator">통화 중</div>
+                                                <div class="font-variant-numeric-tabular-nums fs-fs-label fw-700 p-2px-6px r-4px call-timer" id="call-timer-display" style="color: #ffffff; background: rgba(0,0,0,0.5)">00:05</div>
+                                            </div>
+
+                                            <!-- 연결 상태 안내 -->
+                                            <div class="pos-absolute bottom-12px right-12px z-3 fs-fs-caption c-4ade80 fw-700 d-flex items-center gap-2px bg-rgba-0-0-0-0_5 p-2px-6px r-4px">
+                                                연결 상태 좋음
+                                            </div>
+                                        </div>
+
+                                        <!-- 하단 프리미엄 컨트롤러 컨트롤 바 (상단 화면과 통일성 있게 다크 테마 및 아웃라인 SVG 적용) -->
+                                        <div class="d-flex justify-center items-center gap-16px bg-1e293b p-12px r-16px bd-v168 mt-4px shadow-v169 video-controls-row">
+                                            <!-- 마이크 토글 단추 -->
+                                            <button class="r-50pct h-38px items-center justify-center cur-pointer tr-all-0_2s-ease call-ctrl-btn" id="btn-toggle-mic" title="마이크 음소거" aria-label="마이크 음소거" style="background: rgba(255,255,255,0.08); color: #ffffff; border: 1px solid rgba(255,255,255,0.15); width: 38px; display: flex" onclick="app.toggleMicState(this);">
+                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                                            </button>
+                                            
+                                            <!-- 카메라 전환 단추 -->
+                                            <button class="r-50pct h-38px items-center justify-center cur-pointer tr-all-0_2s-ease call-ctrl-btn" id="btn-toggle-cam" title="카메라 토글" aria-label="카메라 토글" style="background: rgba(255,255,255,0.08); color: #ffffff; border: 1px solid rgba(255,255,255,0.15); width: 38px; display: flex" onclick="app.toggleCamState(this);">
+                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                                            </button>
+                                            
+                                            <!-- 볼륨 조절 단추 -->
+                                            <button class="bg-rgba-255-255-255-0_08 c-ffffff bd-v172 r-50pct w-38px h-38px d-flex items-center justify-center cur-pointer tr-all-0_2s-ease call-ctrl-btn" title="음량 조절" aria-label="음량 조절" onclick="showToast('통화 볼륨은 기기 자체의 미디어 볼륨과 동기화됩니다.')">
+                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                                            </button>
+                                            
+                                            <div class="w-1px h-24px bg-rgba-255-255-255-0_15"></div>
+ 
+                                            <!-- 통화 종료 단추 (빨간색) -->
+                                            <button class="r-50pct h-44px items-center justify-center cur-pointer tr-all-0_2s-ease call-ctrl-btn hangup" id="btn-hangup-call" title="전화 끊기" aria-label="전화 끊기" style="background: #fa5252; color: #fff; border: none; width: 44px; display: flex; box-shadow: 0 4px 12px rgba(250, 82, 82, 0.3)">
+                                                <svg class="transform-rotate-135deg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- 3. 처방전 확인 -->
+                                    <div class="telecare-prescription-view hidden" id="telecare-prescription-view">
+                                        <div class="p-16px text-center bd-1px-solid-border-color mb-12px card">
+                                            <div class="mb-8px prescription-status-icon">
+                                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/>
+                                                </svg>
+                                            </div>
+                                            <h3 class="fs-fs-callout fw-700 mb-4px">처방 요약서가 발급됐어요</h3>
+                                            <p class="fs-fs-body c-text-secondary mb-12px">복약 정보도 함께 확인할 수 있어요.</p>
+                                        </div>
+                                        <button id="btn-prescription-check" class="p-12px btn-cta" onclick="app.navigateTo('treatment-summary')" style="width: 100%">처방전 확인</button>
+                                    </div>
+
+                                    <!-- 4. 비대면 진료 없음 -->
+                                    <div class="dir-column items-center justify-center text-center p-40px-20px telecare-empty-view" id="telecare-empty-view" style="display: flex">
+                                        <div class="empty-emoji empty-3d" aria-hidden="true"><img class="carepick-3d" src="assets/icons/carepick-chat.png" width="88" height="88" alt="" aria-hidden="true"></div>
+                                        <p class="fs-fs-sub c-text-secondary lh-lh-body m-0-0-16px-0 fw-500">
+                                            진행 중인 비대면 진료가 없어요
+                                        </p>
+                                        <button class="w-auto p-12px-20px fs-fs-label r-20px fw-700 bg-color-primary c-ffffff bd-none cur-pointer btn-cta text-btn-action" onclick="app.navigateTo('hospital-pick')">
+                                            병원 찾기
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 06 오늘의 진료 요약 및 복약 안전 확인 (Treatment Summary) 화면 -->
+                        <div class="app-screen" id="screen-treatment-summary">
+                            <div class="app-header">
+                                <button type="button" aria-label="뒤로 가기" class="back-btn" onclick="app.goBackFromSummary()">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                                </button>
+                                <div class="app-title">진료 요약</div>
+                                <div class="w-32px"></div>
+                            </div>
+
+                            <div class="screen-content spec-scroll">
+                                <p id="summary-demo-note" class="demo-notice">진료·처방 정보는 시연용 예시이며 실제 의료 기록이 아니에요.</p>
+                                <!-- 05 진료 결과 요약 카드 -->
+                                <div class="card diagnosis-result-card">
+                                    <div class="card-header-small">진단 결과</div>
+                                    <div class="d-flex dir-column gap-6px diag-content">
+                                        <div class="d-flex items-center gap-8px">
+                                            <span class="fs-fs-title fw-800 diag-badge-large" id="summary-disease-name" style="color: var(--text-primary)">급성 편도염</span>
+                                            <span class="badge badge-complete" id="summary-consult-type-badge">비대면</span>
+                                        </div>
+                                        <details class="summary-explainer"><summary>진료 설명 보기</summary><p class="fs-fs-label lh-lh-body" id="summary-diagnosis-desc" style="color: var(--text-secondary)">목 통증, 발열, 오한 증상을 진찰한 결과, 편도 점막의 염증과 부종이 진단되었습니다.</p></details>
+                                    </div>
+                                </div>
+
+                                <!-- 06 복용 정보 및 주의사항 -->
+                                <div class="card summary-dosage-card">
+                                    <div class="card-header-small">시연 처방 예시</div>
+                                    <div class="d-flex dir-column gap-12px p-4px-0 dosage-info-grid">
+                                        <div class="d-flex dir-column gap-2px dosage-item">
+                                            <span class="fs-fs-caption c-text-secondary fw-700 ds-label">복용·사용 안내</span>
+                                            <span class="fs-fs-sub fw-700 ds-val" id="summary-dosage-method" style="color: var(--text-primary)">1일 3회 / 매 식후 30분 / 7일분</span>
+                                        </div>
+                                        <div class="d-flex dir-column gap-2px dosage-item">
+                                            <span class="fs-fs-caption c-text-secondary fw-700 ds-label">복용 시 주의사항</span>
+                                            <span class="fs-fs-sub fw-700 ds-val" id="summary-dosage-warning" style="color: var(--color-danger-high)">졸음을 유발할 수 있으니 운전 주의, 음주 금지</span>
+                                        </div>
+                                        <div class="d-flex dir-column gap-2px dosage-item">
+                                            <span class="fs-fs-caption c-text-secondary fw-700 ds-label">예상 회복 기간</span>
+                                            <span class="fs-fs-sub fw-700 ds-val" id="summary-recovery-time" style="color: var(--color-accent-hover)">5일 ~ 7일 (안정 및 수분 섭취 필요)</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 05 실시간 약 배송 조회 (2번 시안 반영) -->
+                                <details class="card delivery-card summary-delivery-details">
+                                    <summary>처방약 배송/수령 예시</summary>
+                                    <p class="demo-notice">배송 상태는 가상 예시예요. 실제 약이 배송되지 않아요.</p>
+                                    
+                                    <div class="justify-space-between items-center pos-relative p-8px-0 delivery-timeline" id="summary-delivery-timeline" style="display: flex">
+                                        <div class="timeline-step active" id="sum-step-receipt">
+                                            <div class="w-10px h-10px r-50pct bg-color-primary m-0-auto-4px-auto tr-background-0_3s-ease step-dot"></div>
+                                            <span class="fs-fs-caption fw-700 c-text-primary step-label">접수</span>
+                                        </div>
+                                        <div class="h-2px flex-1 mb-16px tr-background-0_3s-ease timeline-line" id="sum-line-1" style="background: var(--border-color)"></div>
+                                        <div class="timeline-step" id="sum-step-preparing">
+                                            <div class="w-10px h-10px r-50pct bg-border-color m-0-auto-4px-auto tr-background-0_3s-ease step-dot"></div>
+                                            <span class="fs-fs-caption c-text-secondary step-label">조제중</span>
+                                        </div>
+                                        <div class="h-2px flex-1 mb-16px tr-background-0_3s-ease timeline-line" id="sum-line-2" style="background: var(--border-color)"></div>
+                                        <div class="timeline-step" id="sum-step-delivering">
+                                            <div class="w-10px h-10px r-50pct bg-border-color m-0-auto-4px-auto tr-background-0_3s-ease step-dot"></div>
+                                            <span class="fs-fs-caption c-text-secondary step-label">배송중</span>
+                                        </div>
+                                        <div class="h-2px flex-1 mb-16px tr-background-0_3s-ease timeline-line" id="sum-line-3" style="background: var(--border-color)"></div>
+                                        <div class="timeline-step" id="sum-step-completed">
+                                            <div class="w-10px h-10px r-50pct bg-border-color m-0-auto-4px-auto tr-background-0_3s-ease step-dot"></div>
+                                            <span class="fs-fs-caption c-text-secondary step-label">배송완료</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- 배송 예정 시간 고정 상자 -->
+                                    <div class="bg-bg-dashboard r-8px p-12px text-center bd-1px-solid-border-color delivery-fixed-box">
+                                        <p class="fs-fs-label fw-700 m-0" id="summary-delivery-fixed-time-text" style="color: var(--text-primary)">배송 예정: 오늘 21:00 이내 도착</p>
+                                    </div>
+                                </details>
+                                <!-- 맞춤 케어 가이드 확인 CTA -->
+                                 <div class="d-flex justify-center mt-16px mb-8px">
+                                     <button class="p-12px-20px r-24px fs-fs-label fw-700 items-center gap-6px cur-pointer tr-background-0_2s-ease btn-outline-pill" id="btn-goto-care-guide" style="border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); display: flex">
+                                         <span>케어 가이드 보기</span>
+                                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                     </button>
+                                 </div>
+                            </div>
+                        </div>
+                        <div class="app-screen" id="screen-my-care">
+                            <div class="app-header">
+                                <div class="w-32px" aria-hidden="true"></div> <!-- 제목 가운데 정렬용 -->
+                                <div class="app-title">마이 케어</div>
+                                 <button class="d-flex items-center justify-center w-24px h-24px p-0 icon-btn" title="설정" aria-label="설정" onclick="app.openSettingsSheet()">
+                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l-.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                                 </button>
+                            </div>
+
+                            <div class="screen-content spec-scroll">
+                                <!-- 프로필 요약 -->
+                                <div class="my-profile-header">
+                                    <button type="button" class="my-avatar" id="mycare-avatar" onclick="app.openProfileModal()" aria-label="가족 프로필 선택">
+                                        <img src="assets/avatars/profile-self.webp" alt="">
+                                    </button>
+                                    <div class="my-profile-info">
+                                        <h3 id="mycare-name">이지은 님</h3>
+                                        <p id="mycare-info">여성, 만 21세</p>
+                                    </div>
+                                    <span class="badge badge-complete">일반 회원</span>
+                                </div>
+
+                                <!-- 사용자 정보 그리드 시스템 (4-Grid) -->
+                                <div class="grid-template-columns-repeat-2-1fr gap-8px mb-16px mt-12px" style="display: grid" id="mycare-info-grid">
+                                    <div class="p-12px d-flex dir-column gap-4px text-left bg-bg-card bd-1px-solid-border-color r-12px mb-0 card">
+                                        <span class="fs-fs-caption c-text-secondary fw-700">신장 / 체중</span>
+                                        <span class="fs-fs-label fw-800" id="grid-height-weight" style="color: var(--text-primary)">165 cm / 52 kg</span>
+                                    </div>
+                                    <div class="p-12px d-flex dir-column gap-4px text-left bg-bg-card bd-1px-solid-border-color r-12px mb-0 card">
+                                        <span class="fs-fs-caption c-text-secondary fw-700">혈액형</span>
+                                        <span class="fs-fs-label fw-800" id="grid-blood-type" style="color: var(--text-primary)">A형 (Rh+)</span>
+                                    </div>
+                                    <div class="p-12px d-flex dir-column gap-4px text-left bg-bg-card bd-1px-solid-border-color r-12px mb-0 card">
+                                        <span class="fs-fs-caption c-text-secondary fw-700">만성 질환 이력</span>
+                                        <span class="fs-fs-label fw-800" id="grid-chronic-disease" style="color: var(--text-primary)">없음 (건강함)</span>
+                                    </div>
+                                    <div class="p-12px d-flex dir-column gap-4px text-left bg-bg-card bd-1px-solid-border-color r-12px mb-0 card">
+                                        <span class="fs-fs-caption c-text-secondary fw-700">보관 처방 내역</span>
+                                        <span class="fs-fs-label fw-800" id="grid-rx-count" style="color: var(--text-primary)">총 2건</span>
+                                    </div>
+                                </div>
+
+                                <!-- 건강 기록 차트 영역 (비활성화) -->
+                                <div class="d-none">
+                                    <div class="section-title">개인 건강 데이터 트렌드</div>
+                                    <div class="card chart-card">
+                                        <div class="chart-header-row">
+                                            <span class="chart-active-title" id="active-chart-label">주간 혈압 변화</span>
+                                            <div class="chart-toggle-pills">
+                                                <button class="pill active" id="pill-bp">혈압</button>
+                                                <button class="pill" id="pill-steps">걸음 수</button>
+                                            </div>
+                                        </div>
+                                        <div class="canvas-container">
+                                            <canvas id="healthChart" width="270" height="130"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 진료 기록 -->
+                                <div class="section-title" id="mycare-history-title">진료 기록</div>
+                                <div class="dir-column gap-8px mb-16px mycare-timeline-container" id="mycare-history-timeline" style="display: flex">
+                                    <!-- JS에서 프로필에 맞춰 동적으로 생성 -->
+                                </div>
+
+                                <!-- 건강 및 투약 안전 도구 -->
+                                <div class="section-title">건강 관리</div>
+                                <div class="mycare-list-group compact-care-group">
+
+                                    <button type="button" class="list-item-card mycare-info-card safety-info-card" id="btn-toggle-safety-check" aria-expanded="false" aria-controls="safety-check-collapse-content">
+                                        <span class="mycare-info-head"><span class="list-item-icon color-teal"><img class="carepick-3d" src="assets/icons/carepick-shield.webp" width="40" height="40" alt="" aria-hidden="true"></span><span class="mycare-info-text"><span class="care-card-title">복약 안전 확인</span><span class="care-card-caption">등록한 약의 함께 복용 안내</span></span><svg class="chevron" id="safety-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+                                    </button>
+                                    <details class="list-item-card mycare-info-card" id="btn-medication-allergy">
+                                        <summary class="mycare-info-head">
+                                            <span class="list-item-icon color-blue"><img class="carepick-3d" src="assets/icons/carepick-pills.webp" width="40" height="40" alt="" aria-hidden="true"></span>
+                                            <span class="mycare-info-text"><span class="care-card-title">복약·알레르기</span><span class="care-allergy-line" id="mycare-allergy-value">페니실린계 항생제 (발진/부종)</span><span class="care-card-caption">오늘 복약 · <span id="mycare-med-schedule-value">아침 복용 완료 (1/2)</span></span></span>
+                                            <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                                        </summary>
+                                        <div class="care-detail"><p>처방을 받을 때 등록한 알레르기를 의사·약사에게 꼭 알려 주세요.</p></div>
+                                    </details>
+                                    <details class="list-item-card mycare-info-card" id="btn-health-screening">
+                                        <summary class="mycare-info-head">
+                                            <span class="list-item-icon color-purple"><img class="carepick-3d" src="assets/icons/carepick-vaccine.webp" width="40" height="40" alt="" aria-hidden="true"></span>
+                                            <span class="mycare-info-text"><span class="care-card-title">검진·예방접종</span><span class="care-card-caption">올해 건강검진 대상</span><span class="care-card-caption">독감 접종 일정 확인</span></span>
+                                            <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                                        </summary>
+                                        <div class="care-detail"><dl><div><dt>2026 국가 건강검진</dt><dd>올해 대상자 (미수검 / D-68)</dd></div><div><dt>독감 백신 (인플루엔자)</dt><dd>10월 권장 (접종 시즌)</dd></div><div><dt>폐렴구균 / A형 간염</dt><dd>완료 (항체 보유)</dd></div></dl></div>
+                                    </details>
+                                </div>
+
+                                <!-- 복약 안전 확인 상세 콘텐츠 (토글형태) -->
+                                <div class="mt-6px mb-12px safety-check-collapse-content hidden" id="safety-check-collapse-content">
+                                    <div class="gap-12px mb-0 card safety-check-card">
+                                        <p class="fs-fs-label c-text-secondary lh-lh-body safety-intro">복용 중인 약과 영양제를 등록하면 참고 정보를 보여 드려요. 시연용 예시이니 실제 복용은 의사·약사와 상의하세요.</p>
+                                        
+                                        <!-- 현재 등록된 복용 품목 목록 -->
+                                        <div class="flex-wrap-wrap gap-6px min-height-30px items-center p-8px r-8px registered-drugs-list" id="registered-drugs-container" style="display: flex; border: 1px solid var(--border-color); background: var(--bg-dashboard)">
+                                             <span class="fs-fs-caption c-text-secondary no-drugs-placeholder">등록된 약/영양제가 없습니다.</span>
+                                        </div>
+                                        
+                                        <!-- 약/영양제 추가 폼 및 빠른 선택 -->
+                                        <div class="d-flex dir-column gap-8px add-drug-section">
+                                             <button class="p-8px fs-fs-label btn-cta text-btn-action" id="btn-show-add-drug" style="width: 100%">
+                                                 <span>+ 기존 복용 약 / 영양제 추가 등록</span>
+                                             </button>
+                                             
+                                             <!-- 드롭다운/입력 박스 (토글식) -->
+                                             <div class="dir-column gap-6px bdt-1px-solid-border-color pt-8px drug-add-form hidden" id="drug-add-form" style="display: flex">
+                                                 <div class="d-flex gap-6px form-row">
+                                                     <select id="select-popular-drugs" class="flex-1 p-6px fs-fs-label r-4px filter-select" style="background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color)">
+                                                         <option value="">자주 먹는 약 선택</option>
+                                                         <option value="오메가3">오메가3 (영양제)</option>
+                                                         <option value="종합비타민">종합비타민 (영양제)</option>
+                                                         <option value="홍삼즙">홍삼/건강즙 (영양제)</option>
+                                                         <option value="타이레놀">타이레놀 (일반의약품)</option>
+                                                         <option value="아스피린">아스피린 (일반의약품)</option>
+                                                     </select>
+                                                     <button class="p-6px-12px fs-fs-label search-go" id="btn-submit-add-drug">추가</button>
+                                                 </div>
+                                                 <div class="d-flex gap-6px items-center form-row">
+                                                     <input class="flex-1 p-6px r-4px fs-fs-label" type="text" id="input-custom-drug" placeholder="약 이름 직접 입력" style="border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary)">
+                                                     <button class="p-6px-12px fs-fs-label search-go" id="btn-submit-custom-drug">등록</button>
+                                                 </div>
+                                             </div>
+                                         </div>
+    
+                                         <!-- AI 분석 결과 카드 -->
+                                         <div class="ai-safety-result-box hidden" id="ai-safety-result-box" style="border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:6px;">
+                                             <div class="d-flex justify-space-between items-center safety-result-header">
+                                                 <span class="mb-0 fs-fs-caption p-2px-8px badge" id="safety-result-badge">함께 복용 가능</span>
+                                             </div>
+                                             <div class="fs-fs-label lh-lh-body safety-result-body" id="safety-result-body-text" style="color: var(--text-primary)">
+                                                 기존 약품과 안전하게 동시 복용이 가능합니다.
+                                             </div>
+                                         </div>
+                                     </div>
+                                </div>
+
+                                 <!-- 핵심 행동 (CTA) -->
+                             </div>
+                        </div>
+<!-- 맞춤 케어 가이드 화면 -->
+                        <div class="app-screen" id="screen-custom-care-guide">
+                            <div class="app-header">
+                                <button type="button" aria-label="뒤로 가기" class="back-btn" id="btn-back-from-care-guide" title="뒤로가기" onclick="app.navigateTo('treatment-summary')">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                                </button>
+                                <div class="app-title">맞춤 케어 가이드</div>
+                                <div class="w-32px"></div> <!-- 우측 여백 맞춤용 -->
+                            </div>
+
+                            <div class="d-flex dir-column gap-16px screen-content spec-scroll">
+                                <!-- AI 진단 요약 카드 -->
+                                <div class="p-16px r-12px bg-bg-card bd-1px-solid-border-color d-flex dir-column gap-12px card care-guide-intro">
+                                    <div class="fs-fs-callout fw-700" style="color: var(--text-primary)" id="care-guide-condition-title">편도염 환자를 위한 케어 가이드</div>
+                                    <p class="fs-fs-label lh-lh-body c-text-secondary m-0">
+                                        목 점막이 마르지 않도록 수분 섭취를 자주하고, 자극적인 음식을 피해 목을 보호해야합니다.
+                                    </p>
+                                </div>
+
+                                <!-- 핵심 케어 가이드 리스트 -->
+                                <div class="d-flex dir-column gap-12px">
+                                    <!-- 1. 생활 습관 -->
+                                    <details class="card guide-detail" open><summary><span class="guide-icon"><img class="carepick-3d" src="assets/icons/carepick-rest.webp" width="40" height="40" alt="" aria-hidden="true"></span><span class="guide-section-title">생활 습관 케어</span></summary><p class="fs-fs-caption lh-lh-body c-text-secondary m-0">
+                                                - 하루 8시간 이상의 충분한 수면과 안정을 취하세요.<br>
+                                                - 실내 습도를 50~60%로 유지하고 자주 환기하세요.
+                                            </p></details>
+
+                                    <!-- 2. 추천 식품 및 차 -->
+                                    <details class="card guide-detail"><summary><span class="guide-icon"><img class="carepick-3d" src="assets/icons/carepick-food.webp" width="40" height="40" alt="" aria-hidden="true"></span><span class="guide-section-title">추천 식품 & 음료</span></summary><p class="fs-fs-caption lh-lh-body c-text-secondary m-0">
+                                                - 미지근한 물을 수시로 드셔 목 점막을 촉촉하게 해주세요.<br>
+                                                - 따뜻한 꿀차, 도라지차, 배즙이 목 통증 완화에 좋습니다.<br>
+                                                - 식사는 미음이나 죽처럼 자극이 없고 부드러운 음식 위주로 드세요.
+                                            </p></details>
+
+                                    <!-- 3. 피해야 할 행동 -->
+                                    <details class="card guide-detail"><summary><span class="guide-icon"><img class="carepick-3d" src="assets/icons/carepick-avoid.webp" width="40" height="40" alt="" aria-hidden="true"></span><span class="guide-section-title">피해야 할 행동</span></summary><p class="fs-fs-caption lh-lh-body c-text-secondary m-0">
+                                                - 맵고 짠 음식, 탄산음료 등 자극적인 음식 섭취 자제<br>
+                                                - 목에 무리가 가는 큰 소리 지르기나 긴 대화 자제<br>
+                                                - 음주와 흡연은 기도 점막을 건조하게 하므로 절대 금지
+                                            </p></details>
+
+                                    <!-- 4. 긴급 내원 기준 -->
+                                    <div class="p-16px r-12px bg-bg-card bd-1px-solid-border-color d-flex gap-12px items-flex-start card guide-urgent">
+                                        <span class="guide-icon guide-icon--urgent"><img class="carepick-3d" src="assets/icons/carepick-urgent.webp" width="40" height="40" alt="" aria-hidden="true"></span>
+                                        <div class="flex-1 d-flex dir-column gap-4px">
+                                            <div class="fs-fs-sub fw-700 c-text-primary guide-section-title">이럴 때는 즉시 병원을 찾으세요</div>
+                                            <p class="fs-fs-caption lh-lh-body c-text-secondary m-0">
+                                                - 38.5도 이상의 고열이 48시간 이상 지속될 때<br>
+                                                - 음식을 삼키기 힘들거나 호흡 곤란 증세가 나타날 때
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 하단 확인 버튼 -->
+
+                                <div class="d-flex justify-center mt-32px mb-12px">
+                                    <button class="p-12px-24px r-24px fs-fs-label fw-700 items-center justify-center cur-pointer tr-background-0_2s-ease btn-outline-pill" id="btn-confirm-care-guide" style="border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); display: flex; width: fit-content; box-shadow: 0 2px 4px rgba(0,0,0,0.03)">
+                                         <span>가이드 확인 완료</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 앱 하단 네비게이션 바 (공통 요소) -->
+                        <nav class="phone-nav-bar">
+                            <button class="nav-item active" id="nav-home" onclick="app.navigateTo('home')">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5v11h13v-11"/><path d="M9.5 20.5v-6h5v6"/></svg>
+                                <span>홈</span>
+                            </button>
+                            <button class="nav-item" id="nav-hospital-pick" onclick="app.navigateTo('hospital-pick')">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5.5-8 11-8 11S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                                <span>병원 찾기</span>
+                            </button>
+                            <button class="nav-item" id="nav-telecare" onclick="app.handleTelecareNavClick()">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/></svg>
+                                <span>진료 현황</span>
+                            </button>
+                            <button class="nav-item" id="nav-my-care" onclick="app.navigateTo('my-care')">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5v-1a7 7 0 0 1 14 0v1"/></svg>
+                                <span>마이 케어</span>
+                            </button>
+                        </nav>
+                        
+                        <!-- 경고 팝업 모달 -->
+                        <div class="alert-overlay hidden" id="safety-alert-modal">
+                            <div class="alert-content">
+                                <div class="alert-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+                                <div class="fs-fs-callout fw-700" style="color: var(--color-danger-high)" id="safety-alert-title">복용 전에 상담이 필요해요</div>
+                                <div class="fs-fs-label lh-lh-body text-left p-12px r-8px" style="color: var(--text-primary); background: var(--bg-dashboard)" id="safety-alert-message">
+                                    입력하신 약품은 현재 복용 중인 처방약과 병용 금기 성분이 포함되어 있어 부작용 위험이 높습니다.
+                                </div>
+                                <button class="h-38px r-8px fs-fs-sub fw-700 cur-pointer btn-cta" id="btn-close-safety-alert" style="width: 100%; background: var(--color-primary); color: #fff; border: none">
+                                    확인
+                                </button>
+                            </div>
+                        </div>
+                        <!-- 가족 프로필 선택 모달 (넷플릭스 스타일) -->
+                        <div class="profile-modal-overlay hidden" id="family-profile-modal">
+                            <div class="profile-modal-content">
+                                <h3 class="profile-modal-title">진료 받으실 분을 선택해 주세요</h3>
+                                <div class="profile-modal-grid">
+                                    <button type="button" class="profile-modal-item" id="modal-profile-mother" onclick="app.switchProfile('mother')" aria-label="윤세하 엄마 프로필 선택">
+                                        <div class="profile-modal-avatar profile-modal-avatar-mother">
+                                            <img src="assets/avatars/profile-mother-storybook.webp" alt="윤세하 프로필">
+                                        </div>
+                                        <span>윤세하(엄마)</span>
+                                    </button>
+                                    <button type="button" class="profile-modal-item active" id="modal-profile-self" onclick="app.switchProfile('self')" aria-label="이지은 본인 프로필 선택">
+                                        <div class="profile-modal-avatar profile-modal-avatar-self">
+                                            <img src="assets/avatars/profile-self.webp" alt="이지은 프로필">
+                                        </div>
+                                        <span>이지은(본인)</span>
+                                    </button>
+                                    <button type="button" class="profile-modal-item" id="modal-profile-child" onclick="app.switchProfile('child')" aria-label="이태준 아빠 프로필 선택">
+                                        <div class="profile-modal-avatar profile-modal-avatar-father">
+                                            <img src="assets/avatars/profile-father-storybook.webp" alt="이태준 프로필">
+                                        </div>
+                                        <span>이태준(아빠)</span>
+                                    </button>
+                                </div>
+                                <button class="profile-modal-close-btn" onclick="app.closeProfileModal()">취소</button>
+                            </div>
+                        </div>
+                        <!-- 병원 리뷰 상세 모달 -->
+                        <div class="profile-modal-overlay hidden" id="hospital-reviews-modal" onclick="app.closeReviewsModal()">
+                            <div class="p-20px max-height-80pct d-flex dir-column gap-16px w-85pct profile-modal-content" onclick="event.stopPropagation()">
+                                <h3 class="mb-2px fs-fs-body fw-800 bdb-1px-solid-border-color profile-modal-title" id="reviews-modal-title" style="padding-bottom: 12px">하트서울내과의원 리뷰</h3>
+                                
+                                <div class="dir-column gap-12px ofy-auto max-height-250px pr-4px" id="reviews-list-container" style="display: flex">
+                                    <!-- JS에서 리뷰 리스트를 생성 -->
+                                </div>
+                                
+                                <button class="mt-6px-204 w-100pct profile-modal-close-btn" onclick="app.closeReviewsModal()">닫기</button>
+                            </div>
+                        </div>
+                        <!-- 마이케어 알림 & SOS 설정 Bottom Sheet -->
+                        <div class="settings-sheet-overlay hidden" id="settings-bottom-sheet" onclick="app.closeSettingsSheet()">
+                            <div class="settings-sheet-content" onclick="event.stopPropagation()">
+                                <div class="sheet-drag-handle"></div>
+                                <div class="text-left mb-4px">
+                                    <h3 class="fs-fs-body fw-800 c-text-primary m-0">마이케어 설정</h3>
+                                    <p class="fs-fs-caption c-text-secondary m-2px-0-0-0">가족 맞춤형 건강 관리 및 알림 설정</p>
+                                </div>
+                                
+                                <div class="d-flex dir-column gap-4px settings-list">
+                                    <!-- SOS 알림 설정 -->
+                                    <div class="settings-item-row">
+                                        <div class="settings-item-text">
+                                            <span class="settings-item-title">가족 응급 알림</span>
+                                            <span class="settings-item-sub">가족의 혈압·체온 기록이 위험 범위면 알려 드려요</span>
+                                        </div>
+                                        <label class="switch">
+                                            <input type="checkbox" id="setting-sos-alert" aria-label="가족 응급 알림" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                    
+                                    <!-- 복약 리마인더 설정 -->
+                                    <div class="settings-item-row">
+                                        <div class="settings-item-text">
+                                            <span class="settings-item-title">복약 알림</span>
+                                            <span class="settings-item-sub">등록한 약과 영양제 복용 시간에 알려 드려요</span>
+                                        </div>
+                                        <label class="switch">
+                                            <input type="checkbox" id="setting-drug-reminder" aria-label="복약 알림" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                    
+                                    <!-- 대리 접수 동의 설정 -->
+                                    <div class="settings-item-row">
+                                        <div class="settings-item-text">
+                                            <span class="settings-item-title">비대면 진료 대리 접수 동의</span>
+                                            <span class="settings-item-sub">가족의 비대면 예약을 대신 접수해요</span>
+                                        </div>
+                                        <label class="switch">
+                                            <input type="checkbox" id="setting-proxy-booking" aria-label="비대면 진료 대리 접수 동의" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <button class="w-100pct h-38px r-8px fs-fs-sub fw-700 bg-color-primary c-fff bd-none cur-pointer mt-6px-204 btn-cta" onclick="app.saveSettings()">
+                                    저장
+                                </button>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    
+                    <!-- 모바일 물리 홈바 -->
+                    <div class="phone-home-bar"></div>
+                </div>
+    </main>
+    <script src="app.js"></script>
+    <script src="mockup.js"></script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 402 874" width="402" height="874" style="background-color: #f7f9fc; font-family: 'Pretendard', 'Inter', -apple-system, sans-serif;">
+  <!-- Definitions for Gradients and Shadows -->
+  <defs>
+    <!-- Premium Card Drop Shadow -->
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#1c2d42" flood-opacity="0.05" />
+    </filter>
+    <!-- CTA Pulse Button Shadow -->
+    <filter id="cta-shadow" x="-8%" y="-8%" width="116%" height="118%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0f62fe" flood-opacity="0.25" />
+    </filter>
+    <!-- Status Bar / Dynamic Island Gradient -->
+    <linearGradient id="header-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="100%" stop-color="#f7f9fc" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- 1. DEVICE Frame / Background -->
+  <rect width="402" height="874" fill="#f7f9fc" />
+
+  <!-- 2. STATUS BAR & NOTCH (iPhone 17 Pro Viewport Elements) -->
+  <g id="Status-Bar" style="user-select: none;">
+    <!-- Time (x="36" matches iOS layout standard) -->
+    <text x="38" y="28" font-size="14" font-weight="700" fill="#000000" letter-spacing="-0.3">19:48</text>
+    
+    <!-- Dynamic Island Notch -->
+    <rect x="136" y="11" width="130" height="25" rx="12.5" fill="#000000" />
+    <!-- Dynamic Island Camera / Sensor Indicators -->
+    <circle cx="152" cy="23.5" r="3.5" fill="#111111" />
+    <rect x="220" y="21" width="18" height="5" rx="2.5" fill="#111111" />
+
+    <!-- Status Icons (Signal, Wifi, Battery) -->
+    <g transform="translate(322, 16)">
+      <!-- Signal Strength -->
+      <rect x="0" y="7" width="3" height="4" rx="0.5" fill="#000000" />
+      <rect x="4" y="5" width="3" height="6" rx="0.5" fill="#000000" />
+      <rect x="8" y="2" width="3" height="9" rx="0.5" fill="#000000" />
+      <rect x="12" y="0" width="3" height="11" rx="0.5" fill="#000000" />
+      
+      <!-- Wifi Icon -->
+      <path d="M 23 2 A 4 4 0 0 1 29 2 M 21 0 A 6 6 0 0 1 31 0 M 25 4 A 1.5 1.5 0 1 1 26.5 5.5" stroke="#000000" stroke-width="1.5" fill="none" stroke-linecap="round" />
+
+      <!-- Battery -->
+      <rect x="36" y="1.5" width="20" height="9.5" rx="3" fill="none" stroke="#000000" stroke-width="1" />
+      <rect x="38" y="3" width="13" height="6.5" rx="1.5" fill="#000000" />
+      <path d="M 57 4.5 L 57 8" stroke="#000000" stroke-width="1" stroke-linecap="round" />
+    </g>
+  </g>
+
+  <!-- 3. APP HEADER -->
+  <g id="App-Header" transform="translate(20, 52)">
+    <!-- Logo -->
+    <text x="0" y="24" font-size="22" font-weight="900" letter-spacing="-0.5" fill="#1c2d42">Care<tspan fill="#0f62fe">Pick</tspan></text>
+    
+    <!-- Notification Icon (Bell with Badge) -->
+    <g transform="translate(340, 4)">
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" fill="none" stroke="#1c2d42" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M13.73 21a2 2 0 0 1-3.46 0" fill="none" stroke="#1c2d42" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+      <!-- Red Alarm Badge -->
+      <circle cx="17" cy="4" r="4.5" fill="#fa5252" stroke="#ffffff" stroke-width="1.5" />
+    </g>
+  </g>
+
+  <!-- 4. MY HEALTH CARD (Redesigned Widget) -->
+  <g id="My-Health-Card" transform="translate(20, 102)" filter="url(#card-shadow)">
+    <!-- Card Frame -->
+    <rect width="362" height="196" rx="16" fill="#ffffff" />
+    
+    <!-- Header Row -->
+    <g transform="translate(16, 18)">
+      <text x="0" y="12" font-size="10" font-weight="800" fill="#868e96" letter-spacing="1">MY HEALTH</text>
+    </g>
+    
+    <!-- Profile Row -->
+    <g transform="translate(16, 40)">
+      <!-- Avatar Circle (👩) -->
+      <circle cx="19" cy="19" r="19" fill="rgba(15, 98, 254, 0.08)" />
+      <text x="9" y="25" font-size="20">👩</text>
+      <!-- Active Badge (🕒) -->
+      <circle cx="29" cy="29" r="6.5" fill="#0f62fe" stroke="#ffffff" stroke-width="1.5" />
+      <text x="26.5" y="32" font-size="7" fill="#ffffff" font-weight="800">🕒</text>
+      
+      <!-- Name & Demographics -->
+      <text x="48" y="15" font-size="14" font-weight="700" fill="#1c2d42">이지은 님</text>
+      <text x="48" y="30" font-size="10" font-weight="600" fill="#5a6e85">여성, 만 27세 �    <!-- Health Feedback Row (Today's Advice Box - Redesigned to sit under profile) -->
+    <g transform="translate(16, 92)">
+      <!-- Feedback Box (Two-line EMR layout style) -->
+      <g transform="translate(0, 0)">
+        <rect width="330" height="38" rx="6" fill="rgba(15, 98, 254, 0.04)" />
+        <path d="M 0 0 L 0 38" stroke="#0f62fe" stroke-width="3" stroke-linecap="round" />
+        <text x="10" y="14" font-size="9" font-weight="700" fill="#0f62fe">오늘의 건강 조언</text>
+        <text x="10" y="27" font-size="10.5" font-weight="600" fill="#1c2d42" letter-spacing="-0.2">충분한 수분 섭취와 비타민 보충으로 좋은 컨디션이에요!</text>
+      </g>
+    </g>
+
+    <!-- Metrics Row (Steps & Water Intake - Redesigned to sit at bottom, gauge indicators removed) -->
+    <g transform="translate(16, 142)">
+      <!-- Top Line Divider -->
+      <line x1="-16" y1="0" x2="346" y2="0" stroke="#f1f3f5" stroke-width="1.2" />
+      
+      <!-- Left Column: Steps -->
+      <g transform="translate(0, 10)">
+        <text x="0" y="10" font-size="10" font-weight="800" fill="#868e96">👟 걸음 수</text>
+        <text x="0" y="27" font-size="12" font-weight="800" fill="#1c2d42">8,432 / 10,000</text>
+      </g>
+      
+      <!-- Middle Vertical Line Divider -->
+      <line x1="165" y1="14" x2="165" y2="38" stroke="#f1f3f5" stroke-width="1.2" />
+      
+      <!-- Right Column: Water Intake -->
+      <g transform="translate(180, 10)">
+        <text x="0" y="10" font-size="10" font-weight="800" fill="#868e96">💧 수분 섭취</text>
+        <text x="0" y="27" font-size="12" font-weight="800" fill="#1c2d42">1.2L / 2.0L</text>
+      </g>
+    </g>="-0.2">충분한 수분 섭취와 비타민 보충으로 좋은 컨디션이에요!</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- 5. AI SYMPTOM CHECK CTA BANNER -->
+  <g id="CTA-Banner" transform="translate(20, 314)" filter="url(#cta-shadow)">
+    <!-- Banner Button -->
+    <rect width="362" height="68" rx="16" fill="#0f62fe" />
+    
+    <!-- Heartbeat Pulse Icon Layout -->
+    <g transform="translate(16, 16)">
+      <circle cx="18" cy="18" r="18" fill="rgba(255, 255, 255, 0.15)" />
+      <!-- Heartbeat Path (ECG Pulse Line) -->
+      <path d="M 8 18 L 13 18 L 15 11 L 18 25 L 21 15 L 23 18 L 28 18" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    </g>
+
+    <!-- Text labels -->
+    <text x="64" y="30" font-size="11" font-weight="600" fill="rgba(255, 255, 255, 0.75)">AI 기반 맞춤형 진단</text>
+    <text x="64" y="50" font-size="15" font-weight="800" fill="#ffffff" letter-spacing="-0.3">증상 분석 시작</text>
+    
+    <!-- Right Arrow Icon -->
+    <path d="M 330 29 L 336 34 L 330 39" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  </g>
+
+  <!-- 6. QUICK MENU (자주 사용하는 메뉴) -->
+  <g id="Quick-Menu" transform="translate(20, 408)">
+    <text x="0" y="15" font-size="15" font-weight="800" fill="#1c2d42" letter-spacing="-0.4">자주 사용하는 메뉴</text>
+    
+    <!-- 4 Quick Actions Grid Layout -->
+    <g transform="translate(0, 26)">
+      <!-- Item 1: 가까운 병원 -->
+      <g transform="translate(0, 0)">
+        <rect width="78" height="78" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+        <circle cx="39" cy="30" r="16" fill="rgba(15, 98, 254, 0.08)" />
+        <!-- Home / Hospital SVG Icon -->
+        <path d="M34 32v-6l5-4 5 4v6h-10z" fill="none" stroke="#0f62fe" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M39 32v-3" fill="none" stroke="#0f62fe" stroke-width="1.5" />
+        <text x="39" y="62" font-size="11" font-weight="700" fill="#5a6e85" text-anchor="middle">가까운 병원</text>
+      </g>
+
+      <!-- Item 2: 비대면 진료 -->
+      <g transform="translate(95, 0)">
+        <rect width="78" height="78" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+        <circle cx="39" cy="30" r="16" fill="rgba(18, 183, 106, 0.08)" />
+        <!-- Video Camera SVG Icon -->
+        <path d="M32 25 h10 v10 h-10 z" fill="none" stroke="#12b76a" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M42 28 l5-3 v10 l-5-3" stroke="#12b76a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none" />
+        <text x="39" y="62" font-size="11" font-weight="700" fill="#5a6e85" text-anchor="middle">비대면 진료</text>
+      </g>
+
+      <!-- Item 3: 처방약 배송 -->
+      <g transform="translate(190, 0)">
+        <rect width="78" height="78" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+        <circle cx="39" cy="30" r="16" fill="rgba(247, 103, 7, 0.08)" />
+        <!-- Delivery Truck SVG Icon -->
+        <path d="M30 24 h12 v9 h-12 z" fill="none" stroke="#f76707" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M42 27 h4 l3 3 v3 h-7 z" fill="none" stroke="#f76707" stroke-width="1.5" stroke-linejoin="round" />
+        <circle cx="33" cy="34" r="2" fill="#f76707" />
+        <circle cx="44" cy="34" r="2" fill="#f76707" />
+        <text x="39" y="62" font-size="11" font-weight="700" fill="#5a6e85" text-anchor="middle">처방약 배송</text>
+      </g>
+
+      <!-- Item 4: 건강 리포트 -->
+      <g transform="translate(284, 0)">
+        <rect width="78" height="78" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+        <circle cx="39" cy="30" r="16" fill="rgba(174, 62, 201, 0.08)" />
+        <!-- Chart Icon (Report) -->
+        <path d="M32 34 V25 h4 v9 z" fill="#ae3ec9" />
+        <path d="M37 34 V22 h4 v12 z" fill="#ae3ec9" />
+        <path d="M42 34 V28 h4 v6 z" fill="#ae3ec9" />
+        <text x="39" y="62" font-size="11" font-weight="700" fill="#5a6e85" text-anchor="middle">건강 리포트</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- 7. RECENT MEDICAL RECORD (최근 진료 기록) -->
+  <g id="Recent-Medical-Record" transform="translate(20, 538)">
+    <text x="0" y="15" font-size="15" font-weight="800" fill="#1c2d42" letter-spacing="-0.4">최근 진료 기록</text>
+    
+    <!-- Record Card -->
+    <g transform="translate(0, 26)" filter="url(#card-shadow)">
+      <rect width="362" height="114" rx="16" fill="#ffffff" />
+      
+      <!-- Date & Completed Badge -->
+      <g transform="translate(16, 16)">
+        <text x="0" y="11" font-size="11" font-weight="600" fill="#868e96">2026.06.15 (월)</text>
+        
+        <!-- Badge Complete -->
+        <g transform="translate(274, 0)">
+          <rect width="56" height="18" rx="4" fill="rgba(40, 167, 69, 0.08)" />
+          <text x="28" y="12" font-size="9" font-weight="800" fill="#28a745" text-anchor="middle">진료 완료</text>
+        </g>
+      </g>
+      
+      <!-- Hospital & Symptoms -->
+      <g transform="translate(16, 42)">
+        <text x="0" y="14" font-size="14" font-weight="800" fill="#1c2d42">연세가정의학과의원</text>
+        <text x="0" y="30" font-size="11" font-weight="600" fill="#5a6e85">진료과: 가정의학과 • 감기 몸살 증상</text>
+      </g>
+      
+      <!-- Detail Link -->
+      <g transform="translate(16, 88)">
+        <text x="0" y="10" font-size="11" font-weight="800" fill="#0f62fe">진료 기록 상세보기 →</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- 8. BOTTOM NAVIGATION BAR -->
+  <g id="Bottom-Nav-Bar" transform="translate(0, 796)">
+    <!-- Navigation Plate -->
+    <rect width="402" height="78" fill="#ffffff" stroke="#f1f3f5" stroke-width="1.2" />
+    
+    <!-- Tab Items -->
+    <!-- Tab 1: 홈 (Active) -->
+    <g transform="translate(48, 12)">
+      <!-- Home SVG Icon Blue -->
+      <path d="M 12 4 L 3 11 L 3 21 L 9 21 L 9 15 L 15 15 L 15 21 L 21 21 L 21 11 Z" fill="none" stroke="#0f62fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="12" y="34" font-size="9" font-weight="800" fill="#0f62fe" text-anchor="middle">홈</text>
+    </g>
+    
+    <!-- Tab 2: 병원찾기 -->
+    <g transform="translate(136, 12)">
+      <!-- Search Icon Grey -->
+      <circle cx="11" cy="11" r="6" fill="none" stroke="#868e96" stroke-width="2" />
+      <line x1="16" y1="16" x2="21" y2="21" stroke="#868e96" stroke-width="2" stroke-linecap="round" />
+      <text x="11" y="34" font-size="9" font-weight="700" fill="#868e96" text-anchor="middle">병원찾기</text>
+    </g>
+    
+    <!-- Tab 3: 진료현황 -->
+    <g transform="translate(232, 12)">
+      <!-- Checkmark Shield Grey -->
+      <path d="M 12 2 L 3 5 L 3 11 C 3 17 12 21 12 21 C 12 21 21 17 21 11 L 21 5 Z" fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="12" y="34" font-size="9" font-weight="700" fill="#868e96" text-anchor="middle">진료 현황</text>
+    </g>
+    
+    <!-- Tab 4: 마이케어 -->
+    <g transform="translate(328, 12)">
+      <!-- Profile Avatar Icon Grey -->
+      <circle cx="12" cy="8" r="4" fill="none" stroke="#868e96" stroke-width="2" />
+      <path d="M 4 20 A 8 8 0 0 1 20 20" fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round" />
+      <text x="12" y="34" font-size="9" font-weight="700" fill="#868e96" text-anchor="middle">마이케어</text>
+    </g>
+
+    <!-- iPhone Screen Home Indicator Bar -->
+    <rect x="131" y="66" width="140" height="5" rx="2.5" fill="#000000" />
+  </g>
+</svg>

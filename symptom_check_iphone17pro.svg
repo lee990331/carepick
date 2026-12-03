@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 402 874" width="402" height="874" style="background-color: #f7f9fc; font-family: 'Pretendard', 'Inter', -apple-system, sans-serif;">
+  <!-- Definitions for Shadows -->
+  <defs>
+    <!-- Premium Card Drop Shadow -->
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#1c2d42" flood-opacity="0.05" />
+    </filter>
+    <!-- Softer CTA Button Shadow -->
+    <filter id="cta-shadow" x="-8%" y="-8%" width="116%" height="118%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0f62fe" flood-opacity="0.15" />
+    </filter>
+  </defs>
+
+  <!-- 1. DEVICE Frame / Background -->
+  <rect width="402" height="874" fill="#f7f9fc" />
+
+  <!-- 2. STATUS BAR & NOTCH (iPhone 17 Pro Viewport Elements) -->
+  <g id="Status-Bar" style="user-select: none;">
+    <!-- Time -->
+    <text x="38" y="28" font-size="14" font-weight="700" fill="#000000" letter-spacing="-0.3">19:49</text>
+    
+    <!-- Dynamic Island Notch -->
+    <rect x="136" y="11" width="130" height="25" rx="12.5" fill="#000000" />
+    <!-- Dynamic Island Sensors -->
+    <circle cx="152" cy="23.5" r="3.5" fill="#111111" />
+    <rect x="220" y="21" width="18" height="5" rx="2.5" fill="#111111" />
+
+    <!-- Status Icons (Signal, Wifi, Battery) -->
+    <g transform="translate(322, 16)">
+      <!-- Signal -->
+      <rect x="0" y="7" width="3" height="4" rx="0.5" fill="#000000" />
+      <rect x="4" y="5" width="3" height="6" rx="0.5" fill="#000000" />
+      <rect x="8" y="2" width="3" height="9" rx="0.5" fill="#000000" />
+      <rect x="12" y="0" width="3" height="11" rx="0.5" fill="#000000" />
+      
+      <!-- Wifi -->
+      <path d="M 23 2 A 4 4 0 0 1 29 2 M 21 0 A 6 6 0 0 1 31 0 M 25 4 A 1.5 1.5 0 1 1 26.5 5.5" stroke="#000000" stroke-width="1.5" fill="none" stroke-linecap="round" />
+
+      <!-- Battery -->
+      <rect x="36" y="1.5" width="20" height="9.5" rx="3" fill="none" stroke="#000000" stroke-width="1" />
+      <rect x="38" y="3" width="13" height="6.5" rx="1.5" fill="#000000" />
+      <path d="M 57 4.5 L 57 8" stroke="#000000" stroke-width="1" stroke-linecap="round" />
+    </g>
+  </g>
+
+  <!-- 3. APP HEADER (Standardized: 14px Title & 18px Back Button) -->
+  <g id="App-Header" transform="translate(0, 48)">
+    <!-- Header Plate border-bottom -->
+    <line x1="0" y1="44" x2="402" y2="44" stroke="#e2e8f0" stroke-width="1" />
+    
+    <!-- Standardized Back Button (Width 24, Height 24, Flex Centered) -->
+    <g transform="translate(20, 10)">
+      <!-- Clickable Box -->
+      <rect width="24" height="24" fill="none" />
+      <!-- Standardized Arrow (18px, stroke-width 2.5) -->
+      <path d="M 15 5 L 9 12 L 15 19" stroke="#1c2d42" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    </g>
+
+    <!-- Standardized Header Title (14px, Font Weight 700) -->
+    <text x="201" y="26" font-size="14" font-weight="700" fill="#1c2d42" text-anchor="middle">AI 증상 분석</text>
+
+    <!-- Spacer on Right for Centering Symmetry (24px) -->
+    <rect x="358" y="10" width="24" height="24" fill="none" />
+  </g>
+
+  <!-- 4. SEARCH BAR -->
+  <g id="Search-Bar" transform="translate(20, 108)">
+    <!-- Search Box Frame -->
+    <rect width="362" height="42" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+    
+    <!-- Search Icon -->
+    <g transform="translate(14, 12)">
+      <circle cx="7" cy="7" r="5" fill="none" stroke="#868e96" stroke-width="1.8" />
+      <line x1="11" y1="11" x2="15" y2="15" stroke="#868e96" stroke-width="1.8" stroke-linecap="round" />
+    </g>
+
+    <!-- Searched Input Text -->
+    <text x="38" y="26" font-size="12" font-weight="600" fill="#1c2d42">기침 및 발열, 목 부음</text>
+  </g>
+
+  <!-- 5. SEARCHED TAGS HEADER (Centered and Balanced spacing) -->
+  <g id="Tags-Header" transform="translate(20, 168)">
+    <!-- Section Title -->
+    <text x="0" y="14" font-size="12" font-weight="800" fill="#1c2d42">자주 검색하는 증상</text>
+  </g>
+
+  <!-- 6. SYMPTOM TAGS GRID (Default Inactive State - 3 Rows) -->
+  <g id="Symptom-Tags" transform="translate(20, 194)">
+    <!-- Row 1: Tag 1 (Tonsillitis - Selected state visually indicated in blue) -->
+    <g transform="translate(0, 0)">
+      <rect width="168" height="28" rx="14" fill="#0f62fe" />
+      <text x="84" y="18" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">🌡️ 기침/목부음 (편도염)</text>
+    </g>
+    <!-- Row 1: Tag 2 (Angina) -->
+    <g transform="translate(176, 0)">
+      <rect width="144" height="28" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+      <text x="72" y="18" font-size="10.5" font-weight="700" fill="#5a6e85" text-anchor="middle">🚨 가슴 통증 (협심증)</text>
+    </g>
+    
+    <!-- Row 2: Tag 3 (Gastritis) -->
+    <g transform="translate(0, 36)">
+      <rect width="98" height="28" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+      <text x="49" y="18" font-size="10.5" font-weight="700" fill="#5a6e85" text-anchor="middle">🤢 복통 (위염)</text>
+    </g>
+    <!-- Row 2: Tag 4 (Headache) -->
+    <g transform="translate(106, 36)">
+      <rect width="124" height="28" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+      <text x="62" y="18" font-size="10.5" font-weight="700" fill="#5a6e85" text-anchor="middle">🧠 두통/어지럼증</text>
+    </g>
+
+    <!-- Row 3: Tag 5 (Conjunctivitis) -->
+    <g transform="translate(0, 72)">
+      <rect width="128" height="28" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+      <text x="64" y="18" font-size="10.5" font-weight="700" fill="#5a6e85" text-anchor="middle">👀 눈 가려움 (결막염)</text>
+    </g>
+  </g>
+
+  <!-- 7. AI DIAGNOSIS RESULT CARD -->
+  <g id="Diagnosis-Result-Card" transform="translate(20, 312)" filter="url(#card-shadow)">
+    <!-- Card Frame -->
+    <rect width="362" height="240" rx="16" fill="#ffffff" />
+    
+    <!-- 의심 질환 (좌우 배치) -->
+    <g transform="translate(16, 28)">
+      <text x="0" y="12" font-size="12" font-weight="700" fill="#868e96">의심 질환</text>
+      <!-- Value aligned right -->
+      <text x="330" y="12" font-size="12" font-weight="800" fill="#1c2d42" text-anchor="end">급성 편도염 가능성 <tspan fill="#0f62fe" font-weight="800">82%</tspan></text>
+    </g>
+    
+    <!-- 응급도 판단 (좌우 배치) -->
+    <g transform="translate(16, 58)">
+      <text x="0" y="12" font-size="12" font-weight="700" fill="#868e96">응급도 판단</text>
+      <text x="330" y="12" font-size="12" font-weight="800" fill="#1c2d42" text-anchor="end">🟡 낮음</text>
+    </g>
+    
+    <!-- 추천 진료과 (좌우 배치) -->
+    <g transform="translate(16, 88)">
+      <text x="0" y="12" font-size="12" font-weight="700" fill="#868e96">추천 진료과</text>
+      <text x="330" y="12" font-size="12" font-weight="800" fill="#0f62fe" text-anchor="end">이비인후과 진료</text>
+    </g>
+
+    <!-- Subtle separator -->
+    <line x1="16" y1="116" x2="346" y2="116" stroke="#f1f3f5" stroke-width="1.2" />
+
+    <!-- AI 소견 설명 -->
+    <g transform="translate(16, 128)">
+      <text x="0" y="12" font-size="11" font-weight="600" fill="#5a6e85" letter-spacing="-0.1">목 통증과 부종이 급성 편도염의 임상 소견과 82% 일치합니다.</text>
+      <text x="0" y="28" font-size="11" font-weight="600" fill="#5a6e85" letter-spacing="-0.1">대기 시간이 짧은 근처 이비인후과 진료를 권장합니다.</text>
+    </g>
+
+    <!-- Subtle separator 2 -->
+    <line x1="16" y1="176" x2="346" y2="176" stroke="#f1f3f5" stroke-width="1.2" opacity="0.6" />
+
+    <!-- 법적 주의 문구 -->
+    <g transform="translate(16, 186)">
+      <text x="0" y="10" font-size="9" font-weight="600" fill="#868e96" opacity="0.8" letter-spacing="-0.2">
+        <tspan x="0" dy="0">* 본 분석 결과는 AI의 임상 소견일 뿐이며 정확한 진단명이 아닙니다.</tspan>
+        <tspan x="0" dy="13">자세하고 정확한 진단은 반드시 병원에 가서 진료를 받으십시오.</tspan>
+      </text>
+    </g>
+  </g>
+
+  <!-- 8. RECOMMENDED HOSPITAL CTA BUTTON (Softer: 40px Height, 10px Radius) -->
+  <g id="Recommended-Hospital-CTA" transform="translate(20, 568)" filter="url(#cta-shadow)">
+    <!-- 40px Height, 10px Radius -->
+    <rect width="362" height="40" rx="10" fill="#0f62fe" />
+    <!-- 12px Font size -->
+    <text x="181" y="24" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">추천 병원 및 예약하기</text>
+    <!-- Centered 16px Arrow Icon -->
+    <path d="M 334 15 L 340 20 L 334 25" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  </g>
+
+  <!-- 9. BOTTOM NAVIGATION BAR (Inactive State for Sub-Screens) -->
+  <g id="Bottom-Nav-Bar" transform="translate(0, 796)">
+    <!-- Navigation Plate -->
+    <rect width="402" height="78" fill="#ffffff" stroke="#f1f3f5" stroke-width="1.2" />
+    
+    <!-- Tab Items -->
+    <!-- Tab 1: 홈 -->
+    <g transform="translate(48, 12)">
+      <path d="M 12 4 L 3 11 L 3 21 L 9 21 L 9 15 L 15 15 L 15 21 L 21 21 L 21 11 Z" fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="12" y="34" font-size="9" font-weight="700" fill="#868e96" text-anchor="middle">홈</text>
+    </g>
+    
+    <!-- Tab 2: 병원찾기 -->
+    <g transform="translate(136, 12)">
+      <circle cx="11" cy="11" r="6" fill="none" stroke="#868e96" stroke-width="2" />
+      <line x1="16" y1="16" x2="21" y2="21" stroke="#868e96" stroke-width="2" stroke-linecap="round" />
+      <text x="11" y="34" font-size="9" font-weight="700" fill="#868e96" text-anchor="middle">병원찾기</text>
+    </g>
+    
+    <!-- Tab 3: 진료현황 -->
+    <g transform="translate(232, 12)">
+      <path d="M 12 2 L 3 5 L 3 11 C 3 17 12 21 12 21 C 12 21 21 17 21 11 L 21 5 Z" fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="12" y="34" font-size="9" font-weight="700" fill="#868e96" text-anchor="middle">진료 현황</text>
+    </g>
+    
+    <!-- Tab 4: 마이케어 -->
+    <g transform="translate(328, 12)">
+      <circle cx="12" cy="8" r="4" fill="none" stroke="#868e96" stroke-width="2" />
+      <path d="M 4 20 A 8 8 0 0 1 20 20" fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round" />
+      <text x="12" y="34" font-size="9" font-weight="700" fill="#868e96" text-anchor="middle">마이케어</text>
+    </g>
+
+    <!-- iPhone Screen Home Indicator Bar -->
+    <rect x="131" y="66" width="140" height="5" rx="2.5" fill="#000000" />
+  </g>
+</svg>
