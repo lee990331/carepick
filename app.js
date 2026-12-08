@@ -2,6 +2,8 @@
    CarePick - Interactive Application Controller JS
    ========================================================================== */
 
+const COUGH_AND_THROAT_REASON = '기침, 발열, 목 부음이 함께 입력되어 이비인후과를 안내해요.';
+
 const KOREAN_L = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
 const KOREAN_V = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
 const KOREAN_T = ['', 'ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
@@ -58,7 +60,7 @@ class CarePickApp {
             analyzedDept: '이비인후과',
             analyzedDanger: '낮음', // '낮음', '주의', '긴급', '보통'
             analyzedDangerScore: 30, // 0 - 100
-            analyzedReason: '목 통증과 부기는 급성 편도염에서 흔한 증상이에요.',
+            analyzedReason: COUGH_AND_THROAT_REASON,
             analyzedDisease: '편도염',
             analyzedDiseaseProb: '82%',
             
@@ -94,7 +96,7 @@ class CarePickApp {
                     bp: '120/80 정상',
                     defaultDept: '이비인후과',
                     defaultDisease: '편도염',
-                    defaultReason: '목 통증과 부기는 급성 편도염에서 흔한 증상이에요.',
+                    defaultReason: COUGH_AND_THROAT_REASON,
                     avatarBg: 'rgba(15, 98, 254, 0.08)',
                     historyCount: '총 2건의 기록 있음',
                     recentHosp: '연세가정의학과의원',
@@ -1296,7 +1298,7 @@ class CarePickApp {
         document.getElementById('spec-interactive-hint').innerHTML = spec.hint;
     }
 
-    // AI 증상 분석 수행
+    // 증상별 진료과 안내 수행
     triggerSymptomAnalysis(customSymptom = null) {
         if (this.currentState.analyzing) return;
         const text = customSymptom || this.inputSymptom.value.trim();
@@ -1335,7 +1337,9 @@ class CarePickApp {
         let dept = '이비인후과';
         let disease = '급성 편도염';
         let prob = '82%';
-        let reason = '목 통증과 부기, 가벼운 오한은 급성 편도염에서 흔한 증상이에요. 이비인후과에서 확인해 보세요.';
+        let reason = symptom === '기침 및 발열, 목 부음'
+            ? COUGH_AND_THROAT_REASON
+            : '입력한 증상을 기준으로 이비인후과를 안내하는 시연이에요.';
 
         // shortcut: 정해진 키워드만 구분하는 시연용이며, 실제 서비스에서는 검증된 분류 체계로 교체한다.
         if ((symptom.includes('흉통') || symptom.includes('가슴') || symptom.includes('심장')) && symptom.includes('식은땀') && (symptom.includes('저림') || symptom.includes('팔') || symptom.includes('왼쪽') || symptom.includes('왼팔'))) {
@@ -1365,7 +1369,9 @@ class CarePickApp {
             dept = '소화기내과';
             disease = '역류성 식도염 / 급성 위염';
             prob = '75%';
-            reason = '명치 통증과 속 쓰림은 위산 역류나 위염에서 흔한 증상이에요. 소화기내과에서 확인해 보세요.';
+            reason = symptom === '윗배 통증 및 구토'
+                ? '윗배 통증과 구토가 함께 입력되어 소화기내과를 안내해요.'
+                : '입력한 증상을 기준으로 소화기내과를 안내하는 시연이에요.';
         } else if (symptom.includes('눈') || symptom.includes('충혈') || symptom.includes('시력')) {
             danger = '보통';
             score = 45;
