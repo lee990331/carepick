@@ -765,7 +765,7 @@ body.theme-light .phone-home-bar {
 
 .badge-complete {
     background: #eaf4ff;
-    color: #0f62fe;
+    color: #0b55e0;
     border-radius: 999px;
     padding: 4px 8px;
     font-size: var(--fs-caption);
@@ -781,7 +781,8 @@ body.theme-light .phone-home-bar {
     font-weight: 700;
 }
 
-.log-detail h4 {
+.log-detail h4, .log-detail h3 {
+    margin: 0;
     font-size: var(--fs-callout);
     font-weight: 700;
     line-height: var(--lh-body);
