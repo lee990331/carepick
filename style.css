@@ -1065,7 +1065,7 @@ body.theme-light .phone-home-bar {
     color: var(--color-primary) !important;
 }
 
-/* avatar_doctor.png 적용 시점의 카드 레이아웃 복원 */
+/* avatar_doctor.perf.webp 적용 시점의 카드 레이아웃 복원 */
 #inperson-active-view .inperson-active-card {
     padding: 32px 16px;
     border-radius: 12px !important;
@@ -3226,12 +3226,7 @@ input:checked + .slider:before {
 /* ==========================================================================
    출시본 마감: 타입 스케일, 간격, 표면, 터치 영역, 상태
    ========================================================================== */
-@font-face {
-    font-family: 'Pretendard Variable';
-    src: url('assets/fonts/PretendardVariable.woff2') format('woff2');
-    font-weight: 45 920;
-    font-display: swap;
-}
+
 @font-face {
     font-family: 'Outfit';
     src: url('assets/fonts/outfit-logo.woff2') format('woff2');

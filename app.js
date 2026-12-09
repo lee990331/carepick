@@ -2099,7 +2099,7 @@ class CarePickApp {
             if (this.activeDocHospital) this.activeDocHospital.innerText = this.currentState.bookedHospital || hospital.name;
             if (this.activeDocName) this.activeDocName.innerText = this.currentState.bookedDoctor || hospital.docName;
             if (this.activeDocAvatar) {
-                this.activeDocAvatar.innerHTML = '<img src="assets/avatars/avatar_doctor.png" alt="담당 의사">';
+                this.activeDocAvatar.innerHTML = '<img src="assets/avatars/avatar_doctor.perf.webp" alt="담당 의사">';
             }
             
             if (this.currentState.telecareCallState === 'waiting') {
@@ -2180,7 +2180,7 @@ class CarePickApp {
                 const activeCallDocEl = document.getElementById('active-call-doc-name');
                 const activeCallHospEl = document.getElementById('active-call-hosp-name');
                 const webcamAvatar = document.querySelector('#telecare-active-view .doc-webcam-avatar > div > span');
-                if (webcamAvatar) webcamAvatar.innerHTML = '<img src="assets/avatars/avatar_doctor.png" alt="담당 의사">';
+                if (webcamAvatar) webcamAvatar.innerHTML = '<img src="assets/avatars/avatar_doctor.perf.webp" alt="담당 의사">';
                 const userPreview = document.querySelector('#telecare-active-view .user-camera-preview > span:first-child');
                 if (userPreview) {
                     const target = this.currentState.bookedTargetName || '';
@@ -2376,10 +2376,10 @@ class CarePickApp {
                 const hosp = this.hospitalsDb[this.currentState.selectedHospitalIndex ?? 0];
                 const distance = hosp?.distance ?? '350m';
                 const meters = parseFloat(distance) * (distance.includes('km') ? 1000 : 1);
-                // map-area.png 위 내 위치(203,143)와 H1·H2 핀 끝 좌표
+                // map-area.perf.webp 위 내 위치(203,143)와 H1·H2 핀 끝 좌표
                 const route = this.currentState.selectedHospitalIndex === 1 ? '203,143 203,118' : '203,143 172,143 172,62 137,47';
                 document.getElementById('directions-map').innerHTML = `
-                    <img src="assets/map-area.png" alt="">
+                    <img src="assets/map-area.perf.webp" alt="">
                     <svg viewBox="0 0 402 226" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                         <polyline points="${route}"/>
                     </svg>`;
@@ -3021,7 +3021,7 @@ class CarePickApp {
         const simulatedMapEl = document.getElementById('simulated-map');
         if (!simulatedMapEl) return;
 
-        simulatedMapEl.innerHTML = '<img class="d-block w-100pct h-100pct object-fit-cover" src="assets/map-area.png" alt="병원 추천 지도">';
+        simulatedMapEl.innerHTML = '<img class="d-block w-100pct h-100pct object-fit-cover" src="assets/map-area.perf.webp" alt="병원 추천 지도">';
         this.mapEngine = 'asset';
         this.map = null;
     }

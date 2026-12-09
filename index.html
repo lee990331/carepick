@@ -7,7 +7,7 @@
     <meta name="description" content="증상을 입력하면 진료과와 가까운 병원을 찾아 주는 건강 관리 앱의 시연 화면입니다.">
     <meta name="theme-color" content="#f2f4f6">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f62fe'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261209">
     <script>
         if (new URLSearchParams(location.search).has('hosting')) {
             document.documentElement.classList.add('hosting-mode');
@@ -19,6 +19,7 @@
             });
         }
     </script>
+  <link rel="stylesheet" href="./performance.css?v=20261209">
 </head>
 <body class="theme-light mode-hifi">
     <main class="app-root" aria-label="CarePick 앱">
@@ -59,7 +60,7 @@
                                     <div class="card status-card" id="home-health-card">
                                         <div class="status-user">
                                             <button type="button" class="avatar-placeholder" id="user-avatar-placeholder" onclick="app.openProfileModal()" aria-label="가족 프로필 선택">
-                                                <img src="assets/avatars/profile-self.webp" alt="">
+                                                <img src="assets/avatars/profile-self.webp" alt="" loading="eager" decoding="async" width="192" height="192">
                                             </button>
                                             <div class="user-info">
                                                 <div class="home-family-name"><h3 id="user-name-title">이지은 님</h3><span id="home-family-relation">본인</span></div>
@@ -107,7 +108,7 @@
                                     </div>
                                 </section>
                                 <section class="home-hero" aria-labelledby="home-symptom-title">
-                                    <img class="hero-mascot" src="assets/mascot-hero.png" alt="">
+                                    <img class="hero-mascot" src="assets/mascot-hero.perf.webp" alt="" loading="eager" decoding="async" fetchpriority="high" width="560" height="560">
                                     <div class="hero-copy">
                                         <h3>증상별 진료과 안내</h3>
                                         <h2 id="home-symptom-title">오늘 어디가<br>불편하세요?</h2>
@@ -554,7 +555,7 @@
 
                                     <!-- 3. 대면 예약 없음 -->
                                     <div class="dir-column items-center justify-center text-center p-40px-20px inperson-empty-view" id="inperson-empty-view" style="display: flex">
-                                        <div class="empty-emoji empty-3d" aria-hidden="true"><img class="carepick-3d" src="assets/icons/carepick-cal.png" width="88" height="88" alt="" aria-hidden="true"></div>
+                                        <div class="empty-emoji empty-3d" aria-hidden="true"><img class="carepick-3d" src="assets/icons/carepick-cal.png" width="88" height="88" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
                                         <p class="fs-fs-sub c-text-secondary lh-lh-body m-0-0-16px-0 fw-500">
                                             예약된 대면 진료가 없어요
                                         </p>
@@ -572,7 +573,7 @@
                                         <div class="bg-1c2d42 bd-none r-12px p-16px mb-12px c-ffffff card doctor-card">
                                             <div class="d-flex items-center gap-12px doc-header">
                                                 <!-- 사각형 이미지 플레이스홀더 -->
-                                                <div class="h-48px r-8px items-center justify-center of-hidden doc-avatar" id="active-doc-avatar" style="width: 48px; background: rgba(255,255,255,0.2); display: flex"><img class="doc-avatar-img" src="assets/avatars/avatar_doctor.png" alt=""></div>
+                                                <div class="h-48px r-8px items-center justify-center of-hidden doc-avatar" id="active-doc-avatar" style="width: 48px; background: rgba(255,255,255,0.2); display: flex"><img class="doc-avatar-img" src="assets/avatars/avatar_doctor.perf.webp" alt="" loading="lazy" decoding="async" width="1024" height="1024"></div>
                                                 <div class="d-flex dir-column text-left doc-info">
                                                     <span class="fs-fs-label fw-700 mb-2px" id="active-doc-hospital" style="color: rgba(255,255,255,0.85)">하트서울내과의원</span>
                                                     <span class="fs-fs-body fw-800 mb-2px" id="active-doc-name" style="color: #ffffff">김민준 의사 (순환기 전문의 (대표원장))</span>
@@ -647,7 +648,7 @@
                                             <!-- 의사 얼굴 (중앙에 아바타와 마이크 볼륨 시각효과) -->
                                             <div class="d-flex dir-column items-center gap-12px z-2 doc-webcam-avatar">
                                                 <div class="w-100px h-100px r-50pct bg-rgba-255-255-255-0_08 bd-v138 d-flex items-center justify-center pos-relative">
-                                                    <img class="call-avatar" src="assets/avatars/avatar_doctor.png" alt="">
+                                                    <img class="call-avatar" src="assets/avatars/avatar_doctor.perf.webp" alt="" loading="lazy" decoding="async" width="1024" height="1024">
                                                     <!-- 통화 연결 중 원형 애니메이션 -->
                                                     <div class="pos-absolute w-100pct h-100pct r-50pct bd-v139 animation-ctaPulse-2s-infinite pulse-ring"></div>
                                                 </div>
@@ -657,7 +658,7 @@
 
                                             <!-- 내 카메라 프레임 (우측 상단 플로팅, 둥근 모서리와 그림자) -->
                                             <div class="pos-absolute top-12px right-12px w-70px h-100px r-8px of-hidden bg-475569 bd-v148 shadow-v149 d-flex items-center justify-center z-3 user-camera-preview">
-                                                <img class="self-preview" src="assets/avatars/profile-self.webp" alt="">
+                                                <img class="self-preview" src="assets/avatars/profile-self.webp" alt="" loading="eager" decoding="async" width="192" height="192">
                                                 <span class="pos-absolute bottom-4px left-4px fs-fs-caption fw-800 c-fff bg-rgba-0-0-0-0_5 p-1px-4px r-3px">나 (이지은)</span>
                                             </div>
 
@@ -723,7 +724,7 @@
 
                                     <!-- 4. 비대면 진료 없음 -->
                                     <div class="dir-column items-center justify-center text-center p-40px-20px telecare-empty-view" id="telecare-empty-view" style="display: flex">
-                                        <div class="empty-emoji empty-3d" aria-hidden="true"><img class="carepick-3d" src="assets/icons/carepick-chat.png" width="88" height="88" alt="" aria-hidden="true"></div>
+                                        <div class="empty-emoji empty-3d" aria-hidden="true"><img class="carepick-3d" src="assets/icons/carepick-chat.png" width="88" height="88" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
                                         <p class="fs-fs-sub c-text-secondary lh-lh-body m-0-0-16px-0 fw-500">
                                             진행 중인 비대면 진료가 없어요
                                         </p>
@@ -832,7 +833,7 @@
                                 <!-- 프로필 요약 -->
                                 <div class="my-profile-header">
                                     <button type="button" class="my-avatar" id="mycare-avatar" onclick="app.openProfileModal()" aria-label="가족 프로필 선택">
-                                        <img src="assets/avatars/profile-self.webp" alt="">
+                                        <img src="assets/avatars/profile-self.webp" alt="" loading="eager" decoding="async" width="192" height="192">
                                     </button>
                                     <div class="my-profile-info">
                                         <h3 id="mycare-name">이지은 님</h3>
@@ -889,11 +890,11 @@
                                 <div class="mycare-list-group compact-care-group">
 
                                     <button type="button" class="list-item-card mycare-info-card safety-info-card" id="btn-toggle-safety-check" aria-expanded="false" aria-controls="safety-check-collapse-content">
-                                        <span class="mycare-info-head"><span class="list-item-icon color-teal"><img class="carepick-3d" src="assets/icons/carepick-shield.webp" width="40" height="40" alt="" aria-hidden="true"></span><span class="mycare-info-text"><span class="care-card-title">복약 안전 확인</span><span class="care-card-caption">등록한 약의 함께 복용 안내</span></span><svg class="chevron" id="safety-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+                                        <span class="mycare-info-head"><span class="list-item-icon color-teal"><img class="carepick-3d" src="assets/icons/carepick-shield.webp" width="40" height="40" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="mycare-info-text"><span class="care-card-title">복약 안전 확인</span><span class="care-card-caption">등록한 약의 함께 복용 안내</span></span><svg class="chevron" id="safety-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
                                     </button>
                                     <details class="list-item-card mycare-info-card" id="btn-medication-allergy">
                                         <summary class="mycare-info-head">
-                                            <span class="list-item-icon color-blue"><img class="carepick-3d" src="assets/icons/carepick-pills.webp" width="40" height="40" alt="" aria-hidden="true"></span>
+                                            <span class="list-item-icon color-blue"><img class="carepick-3d" src="assets/icons/carepick-pills.webp" width="40" height="40" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
                                             <span class="mycare-info-text"><span class="care-card-title">복약·알레르기</span><span class="care-allergy-line" id="mycare-allergy-value">페니실린계 항생제 (발진/부종)</span><span class="care-card-caption">오늘 복약 · <span id="mycare-med-schedule-value">아침 복용 완료 (1/2)</span></span></span>
                                             <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
                                         </summary>
@@ -901,7 +902,7 @@
                                     </details>
                                     <details class="list-item-card mycare-info-card" id="btn-health-screening">
                                         <summary class="mycare-info-head">
-                                            <span class="list-item-icon color-purple"><img class="carepick-3d" src="assets/icons/carepick-vaccine.webp" width="40" height="40" alt="" aria-hidden="true"></span>
+                                            <span class="list-item-icon color-purple"><img class="carepick-3d" src="assets/icons/carepick-vaccine.webp" width="40" height="40" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
                                             <span class="mycare-info-text"><span class="care-card-title">검진·예방접종</span><span class="care-card-caption">올해 건강검진 대상</span><span class="care-card-caption">독감 접종 일정 확인</span></span>
                                             <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
                                         </summary>
@@ -982,20 +983,20 @@
                                 <!-- 핵심 케어 가이드 리스트 -->
                                 <div class="d-flex dir-column gap-12px">
                                     <!-- 1. 생활 습관 -->
-                                    <details class="card guide-detail" open><summary><span class="guide-icon"><img class="carepick-3d" src="assets/icons/carepick-rest.webp" width="40" height="40" alt="" aria-hidden="true"></span><span class="guide-section-title">생활 습관 케어</span></summary><p class="fs-fs-caption lh-lh-body c-text-secondary m-0">
+                                    <details class="card guide-detail" open><summary><span class="guide-icon"><img class="carepick-3d" src="assets/icons/carepick-rest.webp" width="40" height="40" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="guide-section-title">생활 습관 케어</span></summary><p class="fs-fs-caption lh-lh-body c-text-secondary m-0">
                                                 - 하루 8시간 이상의 충분한 수면과 안정을 취하세요.<br>
                                                 - 실내 습도를 50~60%로 유지하고 자주 환기하세요.
                                             </p></details>
 
                                     <!-- 2. 추천 식품 및 차 -->
-                                    <details class="card guide-detail"><summary><span class="guide-icon"><img class="carepick-3d" src="assets/icons/carepick-food.webp" width="40" height="40" alt="" aria-hidden="true"></span><span class="guide-section-title">추천 식품 & 음료</span></summary><p class="fs-fs-caption lh-lh-body c-text-secondary m-0">
+                                    <details class="card guide-detail"><summary><span class="guide-icon"><img class="carepick-3d" src="assets/icons/carepick-food.webp" width="40" height="40" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="guide-section-title">추천 식품 & 음료</span></summary><p class="fs-fs-caption lh-lh-body c-text-secondary m-0">
                                                 - 미지근한 물을 수시로 드셔 목 점막을 촉촉하게 해주세요.<br>
                                                 - 따뜻한 꿀차, 도라지차, 배즙이 목 통증 완화에 좋습니다.<br>
                                                 - 식사는 미음이나 죽처럼 자극이 없고 부드러운 음식 위주로 드세요.
                                             </p></details>
 
                                     <!-- 3. 피해야 할 행동 -->
-                                    <details class="card guide-detail"><summary><span class="guide-icon"><img class="carepick-3d" src="assets/icons/carepick-avoid.webp" width="40" height="40" alt="" aria-hidden="true"></span><span class="guide-section-title">피해야 할 행동</span></summary><p class="fs-fs-caption lh-lh-body c-text-secondary m-0">
+                                    <details class="card guide-detail"><summary><span class="guide-icon"><img class="carepick-3d" src="assets/icons/carepick-avoid.webp" width="40" height="40" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="guide-section-title">피해야 할 행동</span></summary><p class="fs-fs-caption lh-lh-body c-text-secondary m-0">
                                                 - 맵고 짠 음식, 탄산음료 등 자극적인 음식 섭취 자제<br>
                                                 - 목에 무리가 가는 큰 소리 지르기나 긴 대화 자제<br>
                                                 - 음주와 흡연은 기도 점막을 건조하게 하므로 절대 금지
@@ -1003,7 +1004,7 @@
 
                                     <!-- 4. 긴급 내원 기준 -->
                                     <div class="p-16px r-12px bg-bg-card bd-1px-solid-border-color d-flex gap-12px items-flex-start card guide-urgent">
-                                        <span class="guide-icon guide-icon--urgent"><img class="carepick-3d" src="assets/icons/carepick-urgent.webp" width="40" height="40" alt="" aria-hidden="true"></span>
+                                        <span class="guide-icon guide-icon--urgent"><img class="carepick-3d" src="assets/icons/carepick-urgent.webp" width="40" height="40" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
                                         <div class="flex-1 d-flex dir-column gap-4px">
                                             <div class="fs-fs-sub fw-700 c-text-primary guide-section-title">이럴 때는 즉시 병원을 찾으세요</div>
                                             <p class="fs-fs-caption lh-lh-body c-text-secondary m-0">
@@ -1063,19 +1064,19 @@
                                 <div class="profile-modal-grid">
                                     <button type="button" class="profile-modal-item" id="modal-profile-mother" onclick="app.switchProfile('mother')" aria-label="윤세하 엄마 프로필 선택">
                                         <div class="profile-modal-avatar profile-modal-avatar-mother">
-                                            <img src="assets/avatars/profile-mother-storybook.webp" alt="윤세하 프로필">
+                                            <img src="assets/avatars/profile-mother-storybook.webp" alt="윤세하 프로필" loading="lazy" decoding="async" width="192" height="192">
                                         </div>
                                         <span>윤세하(엄마)</span>
                                     </button>
                                     <button type="button" class="profile-modal-item active" id="modal-profile-self" onclick="app.switchProfile('self')" aria-label="이지은 본인 프로필 선택">
                                         <div class="profile-modal-avatar profile-modal-avatar-self">
-                                            <img src="assets/avatars/profile-self.webp" alt="이지은 프로필">
+                                            <img src="assets/avatars/profile-self.webp" alt="이지은 프로필" loading="eager" decoding="async" width="192" height="192">
                                         </div>
                                         <span>이지은(본인)</span>
                                     </button>
                                     <button type="button" class="profile-modal-item" id="modal-profile-child" onclick="app.switchProfile('child')" aria-label="이태준 아빠 프로필 선택">
                                         <div class="profile-modal-avatar profile-modal-avatar-father">
-                                            <img src="assets/avatars/profile-father-storybook.webp" alt="이태준 프로필">
+                                            <img src="assets/avatars/profile-father-storybook.webp" alt="이태준 프로필" loading="lazy" decoding="async" width="192" height="192">
                                         </div>
                                         <span>이태준(아빠)</span>
                                     </button>
@@ -1154,7 +1155,7 @@
                     <div class="phone-home-bar"></div>
                 </div>
     </main>
-    <script src="app.js"></script>
+    <script src="app.js?v=20261209"></script>
     <script src="mockup.js"></script>
 </body>
 </html>
